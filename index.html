@@ -327,13 +327,19 @@ const CUP_TEAM = /n[æe]rb[øo]/i;
 const PROXIES = [u => u, u => `https://corsproxy.io/?${encodeURIComponent(u)}`, u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`];
 let cupBusy = false, cupMsg = "", cupFilter = "", cupOnly = true;
 
+let goodProxy = 0;
+async function fetchT(url, ms = 7000) {
+  const ac = new AbortController(), id = setTimeout(() => ac.abort(), ms);
+  try { return await fetch(url, { cache: "no-store", signal: ac.signal }); } finally { clearTimeout(id); }
+}
 async function getHtml(u) {
-  for (const p of PROXIES) {
+  const order = PROXIES.map((_, i) => i).sort((a, b) => (a === goodProxy ? -1 : b === goodProxy ? 1 : a - b));
+  for (const i of order) {
     try {
-      const r = await fetch(p(u), { cache: "no-store" });
+      const r = await fetchT(PROXIES[i](u));
       if (!r.ok) continue;
       const t = await r.text();
-      if (t.length > 300) return t;
+      if (t.length > 300) { goodProxy = i; return t; }
     } catch {}
   }
   throw new Error("Kunne ikke hente " + u);
@@ -381,7 +387,7 @@ async function crawl(discover) {
   const prev = cupData();
   let queue = discover || !prev ? [CUP_START] : prev.pages.map(p => p.url);
   const seen = new Set(), pages = [];
-  const MAX = 30;
+  const MAX = 16;
   let depth = 0;
   while (queue.length && seen.size < MAX) {
     const batch = [...new Set(queue)].filter(u => !seen.has(u)).slice(0, MAX - seen.size);
@@ -401,6 +407,22 @@ async function crawl(discover) {
     cupMsg = `Hentet ${seen.size} sider …`; if (tab === "cup") render();
   }
   return pages;
+}
+
+let cupDiag = "", cupDbgOpen = false;
+async function runDiag() {
+  cupDiag = "Henter …"; cupDbgOpen = true; render();
+  try {
+    const html = await getHtml(CUP_START);
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const links = [...doc.querySelectorAll("a[href]")].slice(0, 60).map(a => `${a.textContent.replace(/\s+/g, " ").trim().slice(0, 40)} -> ${a.getAttribute("href")}`);
+    const scripts = [...doc.querySelectorAll("script")].map(s => s.src || ("inline:" + s.textContent.slice(0, 80).replace(/\s+/g, " "))).slice(0, 25);
+    cupDiag = [`LENGDE ${html.length}`, `TITTEL ${doc.title}`, `TABELLER ${doc.querySelectorAll("table").length}`,
+      `OVERSKRIFTER ${[...doc.querySelectorAll("h1,h2,h3,h4")].map(h => h.textContent.replace(/\s+/g, " ").trim()).join(" | ").slice(0, 600)}`,
+      `LENKER\n${links.join("\n")}`, `SCRIPTS\n${scripts.join("\n")}`,
+      `TEKST ${doc.body.textContent.replace(/\s+/g, " ").slice(0, 1200)}`].join("\n\n");
+  } catch (e) { cupDiag = "Feil: " + e.message; }
+  render();
 }
 
 function cupData() { try { return data.cup?.json ? JSON.parse(data.cup.json) : null; } catch { return null; } }
@@ -446,13 +468,19 @@ function cupHtml() {
     </div>
     ${cupMsg ? `<div class="warn">${esc(cupMsg)}</div>` : ""}
     ${body}
-    <details class="card" style="margin-top:16px"><summary>Feilsøking <small>${c ? c.pages.length : 0} sider</small></summary>
-      <div style="padding:0 14px 14px">${dbg}<button class="btn grey" id="cup-discover" ${cupBusy ? "disabled" : ""}>Søk etter nye sider</button></div></details>`;
+    <details class="card" id="cup-dbg" style="margin-top:16px"><summary>Feilsøking <small>${c ? c.pages.length : 0} sider</small></summary>
+      <div style="padding:0 14px 14px">${dbg}<button class="btn grey" id="cup-discover" ${cupBusy ? "disabled" : ""}>Søk etter nye sider</button>
+        <button class="btn grey" id="cup-diag" style="margin-top:6px">Lag diagnose</button>
+        ${cupDiag ? `<textarea id="cup-diagtxt" readonly style="width:100%;height:220px;margin-top:6px;font-size:.7rem">${esc(cupDiag)}</textarea><button class="btn" id="cup-copy" style="margin-top:6px">Kopier</button>` : ""}</div></details>`;
 }
 
 function bindCup() {
   document.getElementById("cup-refresh").onclick = () => refreshCup(false);
   document.getElementById("cup-discover").onclick = () => refreshCup(true);
+  const dbgEl = document.getElementById("cup-dbg"); dbgEl.open = cupDbgOpen; dbgEl.ontoggle = () => { cupDbgOpen = dbgEl.open; };
+  document.getElementById("cup-diag").onclick = runDiag;
+  const cp = document.getElementById("cup-copy");
+  if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(cupDiag); cp.textContent = "Kopiert ✓"; } catch { document.getElementById("cup-diagtxt").select(); } };
   document.getElementById("cup-only").onchange = e => { cupOnly = e.target.checked; render(); };
   document.getElementById("cup-filter").oninput = e => { cupFilter = e.target.value; render(); };
 }
