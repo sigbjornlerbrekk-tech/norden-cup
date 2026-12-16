@@ -1,9 +1,0 @@
-total 1172
-drwxr-xr-x 2 runner runner   4096 Dec 16 23:26 .
-drwxr-xr-x 5 runner runner   4096 Dec 16 23:26 ..
--rw-r--r-- 1 runner runner 391805 Dec 16 23:26 main.js
--rw-r--r-- 1 runner runner      0 Dec 16 23:26 status.txt
--rw-r--r-- 1 runner runner 795545 Dec 16 23:26 vendor.js
-https://norden-cup.se/2026/result/latest 200 text/html; preliminary=true; charset=UTF-8 50847
-https://norden-cup.se/2026/result/api/team/81287393 200 text/html; preliminary=true; charset=UTF-8 50872
-https://norden-cup.se/2026/api/result/team/81287393 200 text/html; preliminary=true; charset=UTF-8 0
