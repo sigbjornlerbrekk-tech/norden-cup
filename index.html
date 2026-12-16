@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norden Cup – Pakkeliste og kampprogram</title>
+<style>
+  :root { --bg:#f4f7fb; --card:#fff; --accent:#0a5cff; --ok:#1a9d55; --text:#17202b; --muted:#6b7785; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { background:var(--accent); color:#fff; padding:12px 16px 0; position:sticky; top:0; z-index:5; }
+  header .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  header h1 { margin:0; font-size:1.1rem; }
+  header .small { background:rgba(255,255,255,.2); color:#fff; border:0; border-radius:8px; padding:6px 10px; font-size:.85rem; }
+  .bar { background:rgba(255,255,255,.3); border-radius:8px; height:8px; overflow:hidden; margin:8px 0; }
+  .bar > div { background:#fff; height:100%; width:0; transition:width .25s; }
+  nav { display:flex; gap:4px; overflow-x:auto; }
+  nav button { flex:none; background:rgba(255,255,255,.15); color:#fff; border:0; padding:10px 14px; border-radius:10px 10px 0 0; font-size:1rem; }
+  nav button.on { background:var(--bg); color:var(--text); font-weight:600; }
+  main { max-width:640px; margin:0 auto; padding:12px; }
+  details, .card { background:var(--card); border-radius:12px; margin-bottom:10px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  summary { padding:14px; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; }
+  summary small { color:var(--muted); font-weight:400; }
+  ul { list-style:none; margin:0; padding:0 14px 8px; }
+  li { display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #eef1f5; }
+  li input[type=checkbox] { width:22px; height:22px; flex:none; accent-color:var(--ok); }
+  li label { flex:1; }
+  li.done label { text-decoration:line-through; color:var(--muted); }
+  .x { background:none; border:0; color:#c33; font-size:1.2rem; cursor:pointer; }
+  form.add { display:flex; gap:6px; padding:0 14px 14px; flex-wrap:wrap; }
+  input, textarea { padding:10px; border:1px solid #ccd3dc; border-radius:8px; font-size:1rem; font-family:inherit; }
+  form.add input { flex:1; min-width:0; }
+  .btn { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 14px; font-size:1rem; }
+  .btn.grey { background:#8895a5; }
+  .full { width:100%; margin:6px 0 24px; }
+  .setup { max-width:420px; margin:40px auto; padding:20px; }
+  .setup label { display:block; margin:12px 0 4px; font-weight:600; }
+  .setup input { width:100%; }
+  .warn { background:#fff4d6; border-radius:10px; padding:10px 14px; margin-bottom:10px; font-size:.9rem; }
+  .day { font-weight:700; margin:16px 4px 6px; text-transform:capitalize; }
+  .match { display:flex; gap:12px; padding:12px 14px; align-items:center; }
+  .match .time { font-weight:700; color:var(--accent); min-width:52px; }
+  .match .info { flex:1; }
+  .match .info small { color:var(--muted); display:block; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:14px; }
+  .grid input, .grid button { width:100%; }
+  .grid .wide { grid-column:1 / -1; }
+  @media print { header{position:static;} .card,details{box-shadow:none;} form,.x,.btn,.small{display:none;} }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="module">
+// ============ OPPSETT: lim inn Firebase-konfig her (se instruksjoner) ============
+const FIREBASE_CONFIG = {
+  apiKey: "DIN-API-KEY",
+  authDomain: "DIN-PROSJEKT.firebaseapp.com",
+  databaseURL: "https://DIN-PROSJEKT-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "DIN-PROSJEKT",
+  appId: "DIN-APP-ID"
+};
+// ====================================================================================
+
+const configured = !Object.values(FIREBASE_CONFIG).some(v => String(v).includes("DIN-"));
+
+// ---- Lagringslag: Firebase eller lokal (fallback uten oppsett) ----
+let B;
+if (configured) {
+  const V = "10.12.2";
+  const appM = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const dbM = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`);
+  const db = dbM.getDatabase(appM.initializeApp(FIREBASE_CONFIG));
+  B = {
+    watch: (p, cb) => dbM.onValue(dbM.ref(db, p), s => cb(s.val())),
+    set: (p, v) => dbM.set(dbM.ref(db, p), v),
+    update: (p, v) => dbM.update(dbM.ref(db, p), v),
+    remove: p => dbM.remove(dbM.ref(db, p)),
+    key: p => dbM.push(dbM.ref(db, p)).key
+  };
+} else {
+  const KEY = "nc-local";
+  let root = JSON.parse(localStorage.getItem(KEY) || "{}");
+  const ws = [];
+  const parts = p => p.split("/").filter(Boolean);
+  const get = p => parts(p).reduce((o, k) => (o == null ? o : o[k]), root) ?? null;
+  const put = (p, v) => {
+    const ks = parts(p); let o = root;
+    ks.slice(0, -1).forEach(k => { o = o[k] ??= {}; });
+    if (v === null) delete o[ks.at(-1)]; else o[ks.at(-1)] = v;
+  };
+  const flush = () => { localStorage.setItem(KEY, JSON.stringify(root)); ws.forEach(w => w.cb(get(w.p))); };
+  B = {
+    watch: (p, cb) => { ws.push({ p, cb }); setTimeout(() => cb(get(p))); },
+    set: async (p, v) => { put(p, v); flush(); },
+    update: async (p, v) => { for (const k in v) put(p + "/" + k, v[k]); flush(); },
+    remove: async p => { put(p, null); flush(); },
+    key: () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36)
+  };
+}
+
+// ---- Standardlister ----
+const GENERAL = {
+  "📋 Før avreise": [
+    "Pass / ID-kort", "Reiseforsikring og helsekort (EHIC)",
+    "Turprogram, kampoppsett og adresser (lagret offline)", "Bekreftelser: påmelding og overnatting",
+    "Kontaktinfo til trener/lagleder", "Billetter / parkering til Göteborg",
+    "Svenske kroner eller kort som fungerer (Swish)", "Sjekk værmelding og åpningstider i romjulen",
+    "Mobil-roaming og kart offline", "Matallergier og faste medisiner"
+  ],
+  "🧥 Klær": [
+    "Tykk jakke", "Lue, votter, skjerf", "Vinterstøvler / varme sko", "Ullundertøy og gensere",
+    "Fritidsklær til kvelder", "Pyjamas og tøfler", "Regntøy", "Ekstra sokker og undertøy"
+  ],
+  "🧴 Toalettsaker og helse": [
+    "Tannbørste og tannkrem", "Hårbørste og deodorant", "Leppepomade",
+    "Faste medisiner", "Plaster, smertestillende, termometer", "Muskelsalve og blemmeplaster", "Hånddesinfeksjon"
+  ],
+  "🔌 Elektronikk og praktisk": [
+    "Mobil, lader og powerbank", "Hodetelefoner", "Kamera", "Spill / kortstokk / bok",
+    "Ryggsekk til dagsturer", "Sovepose og underlag (hvis skoleovernatting)"
+  ],
+  "🍎 Mat og drikke": [
+    "Niste til reisen", "Sunne snacks (frukt, nøtter, energibarer)", "Ekstra drikke til kampene"
+  ]
+};
+const PLAYER = {
+  "🤾 Håndballutstyr": [
+    "Spillerdrakt (begge sett) og overtrekk", "Shorts og tights", "Innesko og ekstra sokker",
+    "Håndball og harpiks (sjekk hallens regler)", "Knebeskyttere, ankelstøtte, tape",
+    "Hårstrikk og hårbånd", "Drikkeflaske", "Dusjsaker, håndkle, badesandaler",
+    "Treningstøy til hver dag", "Sportsbag"
+  ]
+};
+const CAT_ORDER = ["📋 Før avreise", "🤾 Håndballutstyr", "🧥 Klær", "🧴 Toalettsaker og helse", "🔌 Elektronikk og praktisk", "🍎 Mat og drikke"];
+
+// ---- App-tilstand ----
+const $root = document.getElementById("root");
+const LS = { room: "nc-room", name: "nc-name" };
+const params = new URLSearchParams(location.search);
+let room = params.get("r") || localStorage.getItem(LS.room) || "";
+let name = localStorage.getItem(LS.name) || "";
+let data = { lists: {}, matches: {} };
+let tab = null;
+let seeded = false;
+let watching = false;
+const safeKey = n => n.trim().replace(/[.$#\[\]\/]/g, "_");
+const me = () => safeKey(name);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function start() {
+  if (!room || !name) return renderSetup();
+  localStorage.setItem(LS.room, room);
+  localStorage.setItem(LS.name, name);
+  if (!tab) tab = me();
+  if (!watching) {
+    watching = true;
+    B.watch(`rooms/${room}`, v => {
+      data = { lists: v?.lists || {}, matches: v?.matches || {} };
+      if (!seeded) {
+        seeded = true;
+        if (!data.lists[me()]) seed();
+      }
+      render();
+    });
+  }
+  render();
+}
+
+function seed() {
+  const cats = /elvira/i.test(name) ? { ...GENERAL, ...PLAYER } : GENERAL;
+  const base = `rooms/${room}/lists/${me()}/items`;
+  const items = {};
+  for (const [c, arr] of Object.entries(cats)) arr.forEach(t => { items[B.key(base)] = { c, t, d: false }; });
+  B.set(`rooms/${room}/lists/${me()}`, { name: name.trim(), items });
+}
+
+function renderSetup() {
+  const rnd = Math.random().toString(36).slice(2, 8);
+  $root.innerHTML = `<div class="card setup">
+    <h2>🤾 Norden Cup – Göteborg</h2>
+    ${configured ? "" : `<div class="warn">Firebase er ikke satt opp ennå. Appen virker bare lokalt på denne enheten til du fyller inn oppsettet øverst i filen.</div>`}
+    <label>Ditt navn</label><input id="n" value="${esc(name)}" placeholder="F.eks. Elvira">
+    <label>Romkode (samme kode for alle som skal dele)</label><input id="r" value="${esc(room || rnd)}">
+    <p style="color:var(--muted);font-size:.9rem">Del lenken eller koden med den andre, så ser dere hverandres lister og kampprogram.</p>
+    <button class="btn full" id="go">Start</button></div>`;
+  document.getElementById("go").onclick = () => {
+    const n = document.getElementById("n").value.trim();
+    const r = document.getElementById("r").value.trim().toLowerCase().replace(/[^a-z0-9æøå_-]/g, "");
+    if (!n || !r) return alert("Fyll inn navn og romkode");
+    name = n; room = r; tab = null;
+    history.replaceState(null, "", location.pathname);
+    start();
+  };
+}
+
+function render() {
+  // bevar fokus og tekst i inputfelt ved sanntidsoppdateringer
+  const a = document.activeElement;
+  const keep = a && a.dataset?.keep ? { k: a.dataset.keep, v: a.value, s: a.selectionStart } : null;
+  const openCats = new Set([...document.querySelectorAll("details[open]")].map(d => d.dataset.cat));
+  const firstRender = !document.getElementById("app");
+
+  const people = Object.keys(data.lists).sort((x, y) => (x === me() ? -1 : y === me() ? 1 : x.localeCompare(y)));
+  if (tab !== "kamper" && tab !== me() && !people.includes(tab)) tab = people[0] || me();
+
+  const tabs = people.map(k => `<button data-tab="${esc(k)}" class="${tab === k ? "on" : ""}">${esc(data.lists[k].name || k)}${k === me() ? " (deg)" : ""}</button>`).join("")
+    + `<button data-tab="kamper" class="${tab === "kamper" ? "on" : ""}">⚽ Kamper</button>`;
+
+  let progress;
+  if (tab !== "kamper" && data.lists[tab]) {
+    const its = Object.values(data.lists[tab].items || {});
+    const d = its.filter(i => i.d).length;
+    progress = `<div>${d} av ${its.length} ferdig</div><div class="bar"><div style="width:${its.length ? 100 * d / its.length : 0}%"></div></div>`;
+  } else progress = `<div class="bar" style="visibility:hidden"><div></div></div>`;
+
+  $root.innerHTML = `<header>
+    <div class="top"><h1>🤾 Norden Cup</h1>
+      <div><button class="small" id="share">Del</button> <button class="small" id="leave">Bytt</button></div></div>
+    ${configured ? "" : `<div style="font-size:.8rem;opacity:.9">Lokal modus (ikke delt)</div>`}
+    ${progress}<nav>${tabs}</nav></header>
+    <main id="app">${tab === "kamper" ? matchesHtml() : listHtml(tab)}</main>`;
+
+  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+  document.getElementById("share").onclick = share;
+  document.getElementById("leave").onclick = () => { localStorage.removeItem(LS.room); localStorage.removeItem(LS.name); location.href = location.pathname; };
+  if (tab === "kamper") bindMatches(); else bindList(openCats, firstRender);
+
+  if (keep) {
+    const el = document.querySelector(`[data-keep="${CSS.escape(keep.k)}"]`);
+    if (el) { el.value = keep.v; el.focus(); try { el.setSelectionRange(keep.s, keep.s); } catch {} }
+  }
+}
+
+async function share() {
+  const url = `${location.origin}${location.pathname}?r=${encodeURIComponent(room)}`;
+  const text = `Norden Cup-appen. Romkode: ${room}\n${url}`;
+  try {
+    if (navigator.share) await navigator.share({ title: "Norden Cup", text, url });
+    else { await navigator.clipboard.writeText(url); alert("Lenke kopiert:\n" + url); }
+  } catch { prompt("Kopier lenken:", url); }
+}
+
+// ---- Pakkelister ----
+function listHtml(k) {
+  const L = data.lists[k];
+  if (!L) return `<p>Laster …</p>`;
+  const byCat = {};
+  for (const [id, it] of Object.entries(L.items || {})) (byCat[it.c] ??= []).push({ id, ...it });
+  const cats = Object.keys(byCat).sort((x, y) => {
+    const ix = CAT_ORDER.indexOf(x), iy = CAT_ORDER.indexOf(y);
+    return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy);
+  });
+  const html = cats.map(c => {
+    const arr = byCat[c], n = arr.filter(i => i.d).length;
+    return `<details data-cat="${esc(c)}"><summary><span>${esc(c)}</span><small>${n}/${arr.length}</small></summary><ul>
+      ${arr.map(i => `<li class="${i.d ? "done" : ""}"><input type="checkbox" id="c-${i.id}" data-id="${i.id}" ${i.d ? "checked" : ""}>
+        <label for="c-${i.id}">${esc(i.t)}</label><button class="x" data-del="${i.id}" title="Fjern">×</button></li>`).join("")}
+      </ul><form class="add" data-cat="${esc(c)}"><input data-keep="add-${esc(c)}" placeholder="Legg til …" required><button class="btn">+</button></form></details>`;
+  }).join("");
+  return html + `<form class="card add" id="newcat" style="padding-top:14px"><input data-keep="newcat" placeholder="Ny kategori …" required><button class="btn">+</button></form>
+    <button class="btn grey full" id="reset">Nullstill avkrysninger</button>`;
+}
+
+function bindList(openCats, first) {
+  const base = `rooms/${room}/lists/${tab}/items`;
+  document.querySelectorAll("details").forEach(d => { if (first || openCats.has(d.dataset.cat)) d.open = true; });
+  document.querySelectorAll("input[type=checkbox]").forEach(cb => cb.onchange = () => B.set(`${base}/${cb.dataset.id}/d`, cb.checked));
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => B.remove(`${base}/${b.dataset.del}`));
+  document.querySelectorAll("form.add[data-cat]").forEach(f => f.onsubmit = e => {
+    e.preventDefault();
+    const t = f.querySelector("input").value.trim();
+    if (t) { f.querySelector("input").value = ""; B.set(`${base}/${B.key(base)}`, { c: f.dataset.cat, t, d: false }); }
+  });
+  const nc = document.getElementById("newcat");
+  if (nc) nc.onsubmit = e => {
+    e.preventDefault();
+    const c = nc.querySelector("input").value.trim();
+    const t = prompt(`Første punkt i «${c}»:`);
+    if (c && t) B.set(`${base}/${B.key(base)}`, { c, t: t.trim(), d: false });
+    nc.querySelector("input").value = "";
+  };
+  const rs = document.getElementById("reset");
+  if (rs) rs.onclick = () => {
+    if (!confirm("Fjerne alle avkrysninger i denne listen?")) return;
+    const u = {};
+    for (const id of Object.keys(data.lists[tab].items || {})) u[`${id}/d`] = false;
+    B.update(base, u);
+  };
+}
+
+// ---- Kampprogram ----
+function matchesHtml() {
+  const ms = Object.entries(data.matches).map(([id, m]) => ({ id, ...m }))
+    .sort((a, b) => (a.d + (a.t || "")).localeCompare(b.d + (b.t || "")));
+  const days = {};
+  ms.forEach(m => (days[m.d] ??= []).push(m));
+  const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("nb-NO", { weekday: "long", day: "numeric", month: "long" });
+  const list = Object.entries(days).map(([d, arr]) => `<div class="day">${esc(fmt(d))}</div>` + arr.map(m => `
+    <div class="card match"><div class="time">${esc(m.t || "–")}</div>
+      <div class="info"><b>${esc(m.o || "Kamp")}</b><small>${[m.h, m.n].filter(Boolean).map(esc).join(" · ")}</small></div>
+      <button class="x" data-mdel="${m.id}" title="Fjern">×</button></div>`).join("")).join("");
+  return (list || `<p style="color:var(--muted)">Ingen kamper lagt inn ennå.</p>`) + `
+    <form class="card grid" id="mform">
+      <input class="wide" data-keep="m-o" name="o" placeholder="Motstander / kamp" required>
+      <input type="date" name="d" required><input type="time" name="t">
+      <input name="h" placeholder="Hall / bane"><input name="n" placeholder="Notat">
+      <button class="btn wide">Legg til kamp</button></form>`;
+}
+
+function bindMatches() {
+  const base = `rooms/${room}/matches`;
+  document.querySelectorAll("[data-mdel]").forEach(b => b.onclick = () => confirm("Fjerne kampen?") && B.remove(`${base}/${b.dataset.mdel}`));
+  document.getElementById("mform").onsubmit = e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    B.set(`${base}/${B.key(base)}`, { o: f.o.trim(), d: f.d, t: f.t || "", h: f.h.trim(), n: f.n.trim() });
+    e.target.reset();
+  };
+}
+
+start();
+</script>
+</body>
+</html>
