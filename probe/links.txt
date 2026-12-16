@@ -1,0 +1,93 @@
+Norden Cup
+        
+        
+            -> https://norden-cup.se/2026/start
+Om Norden Cup -> https://norden-cup.se/2026/om-norden-cup
+Ålderklasser -> https://norden-cup.se/2026/alderklasser
+Avgifter & Betalningar -> https://norden-cup.se/2026/avgifter--betalningar
+Transporter -> https://norden-cup.se/2026/transporter
+Måltider & Meny -> https://norden-cup.se/2026/maltider--meny
+Läkare & Sjukvård -> https://norden-cup.se/2026/lakare--sjukvard
+Tävlingsbestämmelser Norden Cup, Götebor -> https://static.cupmanager.net/uploads/Y/K/gO5/tavlingsbestammelser-norden-cup-rev-dec-261216.pdf
+Tävlingsbestmmelser Norden Cup Open -> https://static.cupmanager.net/uploads/0/S/_g4/tavlingsbestammelser-norden-cup-open-2026.pdf
+Ordningsföreskrifter -> https://static.cupmanager.net/uploads/z/C/Lb4/ordningsfareskrifter.docx
+Vanliga frågor -> https://norden-cup.se/2026/vanliga-fragor
+Supporter -> https://norden-cup.se/2026/supporter
+Cuptröjor -> https://norden-cup.se/2026/cuptrojor
+Anmälda lag -> https://norden-cup.se/2026/result/clubs
+Klasser -> https://norden-cup.se/2026/result/categories
+Senaste resultat -> https://norden-cup.se/2026/result/latest
+Statistik -> https://norden-cup.se/2026/result/statistics
+Viktiga datum -> https://norden-cup.se/2026/viktiga-datum
+Karta -> https://norden-cup.se/2026/result/map
+Logga in -> https://norden-cup.se/2026/reg/profile
+Redigera er anmälan -> https://norden-cup.se/2026/reg/profile
+Om Norden Cup -> https://norden-cup.se/2026/om-norden-cup
+Deltagare -> 
+Ålderklasser -> https://norden-cup.se/2026/alderklasser
+Avgifter & Betalningar -> https://norden-cup.se/2026/avgifter--betalningar
+Transporter -> https://norden-cup.se/2026/transporter
+Måltider & Meny -> https://norden-cup.se/2026/maltider--meny
+Läkare & Sjukvård -> https://norden-cup.se/2026/lakare--sjukvard
+Tävlingsbestämmelser Norden Cup, Götebor -> https://static.cupmanager.net/uploads/Y/K/gO5/tavlingsbestammelser-norden-cup-rev-dec-261216.pdf
+Tävlingsbestmmelser Norden Cup Open -> https://static.cupmanager.net/uploads/0/S/_g4/tavlingsbestammelser-norden-cup-open-2026.pdf
+Ordningsföreskrifter -> https://static.cupmanager.net/uploads/z/C/Lb4/ordningsfareskrifter.docx
+Vanliga frågor -> https://norden-cup.se/2026/vanliga-fragor
+Supporter -> https://norden-cup.se/2026/supporter
+Cuptröjor -> https://norden-cup.se/2026/cuptrojor
+Schema & Resultat -> 
+Anmälda lag -> https://norden-cup.se/2026/result/clubs
+Klasser -> https://norden-cup.se/2026/result/categories
+Senaste resultat -> https://norden-cup.se/2026/result/latest
+Statistik -> https://norden-cup.se/2026/result/statistics
+Viktiga datum -> https://norden-cup.se/2026/viktiga-datum
+Karta -> https://norden-cup.se/2026/result/map
+Resultat -> https://norden-cup.se/2026/result
+NærbøILIL -> https://norden-cup.se/2026/result/clubs/81132086
+Flickor 14 Elit A (födda 2012) -> https://norden-cup.se/2026/result/categories/76037774
+Flickor 14 Elit A (födda 2012) -> https://norden-cup.se/2026/result/category/76037774
+Grupp A -> https://norden-cup.se/2026/result/division/76078898
+NKIK -> https://norden-cup.se/2026/result/team/88849278
+Kärra HF -> https://norden-cup.se/2026/result/team/89334624
+Åkra IL -> https://norden-cup.se/2026/result/team/79714213
+Viking Håndballklubb -> https://norden-cup.se/2026/result/club/85427327
+Sola HK -> https://norden-cup.se/2026/result/club/87381644
+Grupp A VOF+/-PÅkraILIL0000 - 0 (0)0Nærb -> https://norden-cup.se/2026/result/division/76078898
+Visa lagets tidslinje -> https://norden-cup.se/2026/result/team/81287393/timeline
+iCal -> https://norden-cup.se/service/GetTeamCalendarService?teamId=81287393
+Excel -> https://norden-cup.se/service/GetTeamExcelService?teamId=81287393
+KärraHFHFNærbøILILMatchen börjar16:00Fli -> https://norden-cup.se/2026/result/match/76078911
+NærbøILILNKIKMatchen börjar09:00Flickor  -> https://norden-cup.se/2026/result/match/76078904
+ÅkraILILNærbøILILMatchen börjar16:00Flic -> https://norden-cup.se/2026/result/match/76078907
+4:an i GruppAA4:an i GruppBBMatchen börj -> https://norden-cup.se/2026/result/match/89371852
+3:an i GruppAA3:an i GruppDDMatchen börj -> https://norden-cup.se/2026/result/match/89371778
+Vinn. till SemifinalFörl. till Slutspel1 -> https://norden-cup.se/2026/result/match/76916047
+5:an i GruppDD4:an i GruppAAMatchen börj -> https://norden-cup.se/2026/result/match/89371905
+Vinn. till SemifinalFörl. till Slutspel1 -> https://norden-cup.se/2026/result/match/76916057
+3:an i GruppCC3:an i GruppAAMatchen börj -> https://norden-cup.se/2026/result/match/89371794
+4:an i GruppDD4:an i GruppAAMatchen börj -> https://norden-cup.se/2026/result/match/89371855
+3:an i GruppBB3:an i GruppAAMatchen börj -> https://norden-cup.se/2026/result/match/89371784
+4:an i GruppAA4:an i GruppCCMatchen börj -> https://norden-cup.se/2026/result/match/89371849
+Facebook -> https://www.facebook.com/profile.php?id=100054570904091
+Norden Cup -> https://norden-cup.se/2026/result/team/$cup.facebookLikeUrl
+Instagram -> https://www.instagram.com/norden_cup
+nordencup@karrahf.se -> mailto:nordencup@karrahf.se
++46 70 760 67 47 -> tel:+46%2070%20760%2067%2047
+magnus@karrahf.se -> mailto:magnus@karrahf.se
++46 70 754 32 31 -> tel:+46%2070%20754%2032%2031
+Privacy policy -> https://norden-cup.se/sv/privacy-policy
+Anmälda lag -> https://norden-cup.se/2026/result/clubs
+Karta -> https://norden-cup.se/2026/result/map
+Schedule & Results -> https://norden-cup.se/2026/result/
+Logga in till ditt konto -> https://norden-cup.se/2026/reg/profile
+ -> https://www.hummelsport.se/
+ -> https://www.scandichotels.com/sv
+ -> https://www.stadium.se/
+Mer info -> https://norden-cup.se/2026/cookie-policy
+Logga in -> https://norden-cup.se/2026,admin/admin
+ -> https://cupmanager.net/
+Cup Manager -> https://cupmanager.net/
+CupInvite.com -> https://cupinvite.com/
+SuperInvite -> https://superinvite.com/
+ -> https://superinvite.com/
+ -> https://cupinvite.com/
