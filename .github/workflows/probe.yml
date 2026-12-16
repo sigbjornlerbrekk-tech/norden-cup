@@ -1,0 +1,27 @@
+name: probe
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/probe.yml"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pages
+        run: |
+          mkdir -p probe
+          for p in "result/team/81287393" "result" "result/categories"; do
+            f="probe/$(echo "$p" | tr '/' '_').html"
+            curl -sL -m 30 -A "Mozilla/5.0" -w "%{http_code} %{size_download}\n" -o "$f" "https://norden-cup.se/2026/$p" >> probe/status.txt || true
+          done
+          cat probe/status.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add probe
+          git commit -m "probe" || exit 0
+          git push
