@@ -1,0 +1,1119 @@
+<!doctype html>
+<html class="no-js" lang="sv">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+		
+	<!-- WebPageHeader.markup -->
+<meta property="og:url" content="https://norden-cup.se/2026/result" />
+<meta property="og:site-name" content="Norden Cup" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="sv_SE" />
+<meta name="twitter:image" content="https://static.cupmanager.net/uploads/P/H/Fe4/607615665_1473050424523974_2856771404723597138_n-1.jpg" />
+<meta property="og:image" content="https://static.cupmanager.net/uploads/i/A/Fe4/55020146660_10f470ea07_z.jpg" />
+<meta property="og:image" content="https://static.cupmanager.net/uploads/q/W/6e4/608001293_1473046521191031_1582797125222311428_n-1.jpg" />
+<meta property="og:image" content="https://static.cupmanager.net/uploads/S/X/6e4/607981582_1473049184524098_8551329134323594206_n-1.jpg" />
+<meta property="og:image" content="https://static.cupmanager.net/uploads/P/H/Fe4/607615665_1473050424523974_2856771404723597138_n-1.jpg" />
+<!-- top_htmls -->
+<!-- css -->
+<link rel="stylesheet" href="/skin=thimmayya,2026/skins/skin.css?v=13749" />
+<!-- js -->
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" crossorigin="anonymous"></script>
+<script src="//ajax.googleapis.com/ajax/libs/angularjs/1.2.16/angular.min.js" crossorigin="anonymous"></script>
+<script src="//ajax.googleapis.com/ajax/libs/angularjs/1.2.16/angular-resource.min.js" crossorigin="anonymous"></script>
+<script src="//ajax.googleapis.com/ajax/libs/angularjs/1.2.16/angular-sanitize.min.js" crossorigin="anonymous"></script>
+<script src="https://code.angularjs.org/1.2.16/i18n/angular-locale_sv.js"></script>
+<script src="https://static.cupmanager.net/js/Base.js?v=13749" crossorigin="anonymous"></script>
+<script src="https://static.cupmanager.net/js/WebSite.js?v=13749" crossorigin="anonymous"></script>
+<!-- appendjs -->
+<!-- appendcss -->
+<!-- htmls -->
+		<!-- Base Meta Data -->
+		<title>Norden Cup</title>
+		
+		
+		
+						
+				
+		
+		
+					 				
+		
+				
+		
+		
+		
+		
+		
+					
+				
+		
+
+		<script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
+				
+		<script>
+				CupMan.wr = {
+		ids: "2026",
+		environment: {
+			websiteDomain: "cupmanager.net",
+			baseDomain: "cupmanager.net"
+		},
+				loginNeedsRedirect: true,
+		flagVersion: 1,
+		assetsVersion: "13749",
+		otherIds: {
+			noEdition: "76037567",
+            noEdSc: "76037567"
+		},
+		baseUrl: "https://norden-cup.se/2026/",
+				        editionEndTimestamp: 1798671600000,
+        					webSite: {
+				defaultLanguage: {
+					id: 11,
+					name: "Svenska",
+					code: "sv",
+					nationCode: "SE"
+				}
+			},
+				language: {
+			id: 11,
+			name: "Svenska",
+			code: "sv",
+			nationCode: "SE",
+			locale: "sv_SE"
+		},
+		/*currency: {
+			id: "333148",
+			code: "SEK",
+			name: "Svenska kronor"
+		},*/
+							cupId: 76037567,
+				getIds: function(withSlash) {
+			if (withSlash) {
+				if (this.ids == "") {
+					return "";
+				} else {
+					return "/" + this.ids;
+				}
+			} else {
+				return this.ids;
+			}
+		},
+		withSlash: function() {
+			return this.getIds(true);
+		},
+		
+		path: "\/result"
+	};
+	
+	
+	CupMan.translate("Web.SecretValue", "********" );
+	
+	
+				CupMan.Name.months[0] = 'januari';
+			CupMan.Name.months[1] = 'februari';
+			CupMan.Name.months[2] = 'mars';
+			CupMan.Name.months[3] = 'april';
+			CupMan.Name.months[4] = 'maj';
+			CupMan.Name.months[5] = 'juni';
+			CupMan.Name.months[6] = 'juli';
+			CupMan.Name.months[7] = 'augusti';
+			CupMan.Name.months[8] = 'september';
+			CupMan.Name.months[9] = 'oktober';
+			CupMan.Name.months[10] = 'november';
+			CupMan.Name.months[11] = 'december';
+				CupMan.Name.days[0] = 'söndag';
+			CupMan.Name.days[1] = 'måndag';
+			CupMan.Name.days[2] = 'tisdag';
+			CupMan.Name.days[3] = 'onsdag';
+			CupMan.Name.days[4] = 'torsdag';
+			CupMan.Name.days[5] = 'fredag';
+			CupMan.Name.days[6] = 'lördag';
+		CupMan.Name.Formats = {
+		"Common.Date.Tiny": function(name){
+    return  "alldeles nyss" ;
+},
+		"Common.Date.Minutes": function(name){
+    return  "f\u00F6r " + CupMan.Name.cond(name[ "minutes" ],name[ "minutes" ],'') + " minuter sedan" ;
+},
+		"Common.Date.Hours": function(name){
+    return  "f\u00F6r " + CupMan.Name.cond(name[ "hours" ],name[ "hours" ],'') + " " + CupMan.Name.switsh(name[ "hours" ],{1: "timme" ,'default': "timmar" }) + " sedan" ;
+},
+		"Common.Date.Today": function(name){
+    return  CupMan.Name.switsh(name[ "ampm" ],{ "am" : "i morse" , "pm" : "i eftermiddags" ,'default':""}) ;
+},
+		"Common.Date.Days": function(name){
+    return  CupMan.Name.switsh(name[ "days" ],{1: "ig\u00E5r" ,'default': "i f\u00F6rrg\u00E5r" }) + " " + CupMan.Name.switsh(name[ "ampm" ],{ "pm" : "kv\u00E4ll" , "am" : "morse" ,'default':""}) ;
+},
+		"Common.Date.ThisWeekDay": function(name){
+    return  "i " + CupMan.Name.cond(name[ "weekday" ],name[ "weekday" ],'') + "s " + CupMan.Name.switsh(name[ "ampm" ],{ "pm" : "kv\u00E4ll" , "am" : "morse" ,'default':""}) ;
+},
+		"Common.Date.LastWeekDay": function(name){
+    return  CupMan.Name.cond(name[ "weekday" ],name[ "weekday" ],'') + " f\u00F6rra veckan" ;
+},
+		"Common.Date.Weeks": function(name){
+    return  "f\u00F6r " + CupMan.Name.cond(name[ "weeks" ],name[ "weeks" ],'') + " veckor sedan" ;
+},
+		"Common.Date.Month": function(name){
+    return  "den " + CupMan.Name.cond(name[ "day" ],name[ "day" ],'') + " " + CupMan.Name.cond(name[ "month" ],name[ "month" ],'') ;
+},
+		"Common.Date.MonthYear": function(name){
+    return  CupMan.Name.cond(name[ "day" ],name[ "day" ],'') + " " + CupMan.Name.cond(name[ "month" ],name[ "month" ],'') + " " + CupMan.Name.cond(name[ "year" ],name[ "year" ],'') ;
+},
+        "Web.Result.Clubs.Title": function(name){
+    return  CupMan.Name.switsh(name[ "filter" ],{ "all" : "Alla anm\u00E4lda lag" ,'default': "Lag anm\u00E4lda till " + CupMan.Name.cond(name[ "filter" ],name[ "filter" ],'') }) ;
+}
+	};
+	
+		function getCookieConsent() {
+		return document.cookie.includes('cookie_consent=true') ? true
+			: document.cookie.includes('cookie_consent=false') ? false
+			: undefined;
+	}
+	function saveCookieConsent(state) {
+		document.cookie = "cookie_consent="+state+"; domain=.norden-cup.se; path=/; max-age=" + (60*60*24*365) + "; Secure; SameSite=Lax";
+		window.initCustomerAnalytics && window.initCustomerAnalytics();
+		window.updateFooterCookiesConsent && window.updateFooterCookiesConsent();
+		window.initFacebookPixel && window.initFacebookPixel();
+		window.loadFacebookSDK && window.loadFacebookSDK();
+		
+		if (state) {
+			window.fbq && window.fbq('consent', 'grant');
+			window.gtag && gtag('consent', 'update', {
+			  'ad_storage': 'granted',
+			  'analytics_storage': 'granted'
+			});
+		} else {
+			window.fbq && window.fbq('consent', 'revoke');
+			window.gtag && gtag('consent', 'update', {
+			  'ad_storage': 'denied',
+			  'analytics_storage': 'denied'
+			});
+						
+		}
+		
+		
+		if (state) {
+			fetch('/rest/website/track/acceptedCookies', {method: 'GET'});
+		} else {
+			fetch('/rest/website/track/rejectedCookies', {method: 'GET'});
+		}
+		
+	}
+	function requestCookieConsent() {
+		if (getCookieConsent() === undefined) {
+			showCookieConsentBanner();
+		}
+	} 
+	function showCookieConsentBanner(isUpdating) {
+		var dialog = document.createElement("dialog");
+		dialog.id = "cookieConsentBanner";
+		dialog.innerHTML = `
+			<h4 style="margin-left: -5px">&#x1f36a; Ditt val kring cookies </h4>
+			<p>
+				Vi använder cookies för att sidan ska fungera bra för dig. Är det okej att vi även använder cookies för analys och marknadsföring? 
+				<a href="https://norden-cup.se/2026/cookie-policy">Mer info</a>
+			</p>
+			<style type="text/css">
+				dialog#cookieConsentBanner {
+					border-radius: 46px;
+    				border-width: 1px;
+				    border-color: #ccc;
+				    box-shadow: 0px 0px 54px #333;
+				    padding: 30px;
+				    max-width: 510px;
+    				width: 80vw;
+				}
+				dialog#cookieConsentBanner::backdrop {
+				    background: rgba(0, 0, 0, 0.6);
+				}
+				dialog#cookieConsentBanner button.doconsent {
+				    margin-right: 10px;
+			    }
+				@media (max-width: 767px) {
+					dialog#cookieConsentBanner .buttons {
+						text-align: center;
+					}
+					dialog#cookieConsentBanner button {
+						margin-bottom: 10px;
+					}
+					dialog#cookieConsentBanner button.doconsent {
+					    font-size: 14px;
+					    padding: 12px 28px;
+					    margin-right: 0px;
+				    }
+				}
+			</style>
+			<div class="buttons">
+				<button autofocus class="button doconsent" onclick="saveCookieConsent(true); this.closest('dialog').close()">Ja, det går bra</button>
+				<button class="button hollow-grey" style="margin:0; border: 0 none;" onclick="saveCookieConsent(false); ${isUpdating} ? location.reload() : this.closest('dialog').close()">Nej, bara nödvändiga</button>
+			</div>
+		`;
+		document.body.appendChild(dialog);
+		dialog.showModal();
+	}
+		</script>
+		
+				<script>
+			CupMan.Tracker.Default.init("UA-95589-20", 76037567, "nordencup", "sv");
+			CupMan.Tracker.Default.track( "\/result" ); 
+	        CupMan.Tracker.Ads.init("UA-95589-22", 76037567, "nordencup", "sv");
+        </script>
+								<!-- Facebook Pixel Code -->
+		<script>
+			window.initFacebookPixel = function() {
+				if (getCookieConsent()) {
+					!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+					n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+					n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+					t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+					document,'script','https://connect.facebook.net/en_US/fbevents.js');
+											fbq('init', '1480915819349876'); // Insert your pixel ID here.
+															fbq('consent', 'grant');
+					fbq('track', 'PageView');
+				}
+			}
+			window.initFacebookPixel();
+		</script>
+				<!-- End Facebook Pixel Code -->
+		
+	
+	<script>
+		var contentHandlers = {};
+		function registerContentHandler(id, func) {
+			contentHandlers[id] = func;
+		}
+		
+		window.addEventListener("message", function(event) {
+			if (typeof event.data !== "string") return;
+			if (!event.data.startsWith("{")) return;
+			
+			console.log("Page got message: ", event);
+			var msg = JSON.parse(event.data);
+			if (msg.type == "setContent") {
+							} else if (msg.type == "focus") {
+				var el = document.querySelector("*[id='" + msg.id + "']");
+				if (el) {
+					var html = el.ownerDocument.firstElementChild;
+			        var pos = jQuery(el).offset().top;
+			        var elheight = jQuery(el).height();
+			        var target = pos+elheight/2 - window.innerHeight/2;
+			
+			        jQuery(html).animate({scrollTop: target});
+			        
+			        //jQuery(el).highlightFade();
+			    }
+			} else if (msg.type == "setNoPointerEvents") {
+				jQuery(document.body).css("pointer-events", "none");
+			} else {
+				
+			}
+		}, false);	
+	</script>
+	
+		<style id="cm-outline-raw"></style>
+	<script>
+		registerContentHandler("outline-raw", function(ids) {
+			document.getElementById("cm-outline-raw").textContent = ids.map(function(id) {
+				return '.cm-raw-html[data-block="' + id.replace(/[^\w-]/g, '') + '"]';
+			}).join(",") + (ids.length ? "{ outline: 2px dashed #e8a317; outline-offset: 2px; }" : "");
+		});
+	</script>
+
+		<script>
+		(function() {
+			var on = false, hovered = null, notes = [];
+			function content() { return document.getElementById("page-content"); }
+			function target(e) {
+				var el = e.target;
+				return on && content() && content().contains(el) && el !== content() ? el : null;
+			}
+			function hover(el) {
+				if (hovered) hovered.style.outline = "";
+				hovered = el;
+				if (el) el.style.outline = "2px dashed #566b7f";
+			}
+			// Its way down from the content, which stays put as the blocks are only shown
+			function path(el) {
+				var parts = [];
+				for (; el !== content(); el = el.parentElement) {
+					parts.unshift(el.tagName.toLowerCase() + ":nth-child(" + (Array.prototype.indexOf.call(el.parentElement.children, el) + 1) + ")");
+				}
+				return parts.join(" > ");
+			}
+			function pins() {
+				jQuery(".cm-note-pin").remove();
+				notes.forEach(function(n) {
+					var el = content() && content().querySelector(":scope > " + n.path);
+					if (!el) return;
+					var r = el.getBoundingClientRect();
+					jQuery("<button type='button' class='cm-note-pin'>").text(n.num).css({position: "absolute", left: r.left + window.scrollX - 10, top: r.top + window.scrollY - 10,
+						width: 26, height: 26, "border-radius": "99px 99px 99px 0", border: "2px solid #fff", background: "#566b7f", color: "#fff", font: "bold 12px sans-serif",
+						padding: 0, "z-index": 1000, cursor: "pointer", "pointer-events": "auto", "box-shadow": "0 0 5px rgba(0,0,0,.3)"})
+						.on("click", function(e) {
+							e.stopPropagation();
+							var now = el.getBoundingClientRect();
+							window.parent.postMessage(JSON.stringify({type: "noteOpen", num: n.num, x: now.left, y: now.bottom}), "*");
+						}).appendTo(document.body);
+				});
+			}
+			registerContentHandler("note-mode", function(mode) {
+				on = !!mode;
+				document.body.style.pointerEvents = on ? "auto" : "none";
+				if (!on) hover(null);
+			});
+			registerContentHandler("notes", function(list) {
+				notes = list || [];
+				pins();
+			});
+			// A note picked elsewhere: its element in sight, and its place back so the parent opens it there
+			registerContentHandler("open-note", function(open) {
+				var n = notes.filter(function(n) { return n.num === open.num; })[0];
+				var el = n && content() && content().querySelector(":scope > " + n.path);
+				if (!el) return;
+				el.scrollIntoView({block: "center"});
+				var r = el.getBoundingClientRect();
+				window.parent.postMessage(JSON.stringify({type: "noteOpen", num: n.num, x: r.left, y: r.bottom}), "*");
+			});
+			// Again as the content's layout settles, like when its images load
+			jQuery(window).on("resize load", pins);
+			// And tells how high the content is, so the parent can make the frame no higher
+			function height() {
+				var r = content() && content().getBoundingClientRect();
+				r && window.parent.postMessage(JSON.stringify({type: "contentHeight", height: Math.ceil(r.bottom + window.scrollY + 24)}), "*");
+			}
+			jQuery(window).on("load", height);
+			jQuery(function() {
+				if (content() && window.ResizeObserver) new ResizeObserver(function() { pins(); height(); }).observe(content());
+			});
+			document.addEventListener("mouseover", function(e) { hover(target(e)); });
+			document.addEventListener("click", function(e) {
+				var el = target(e);
+				if (!el) return;
+				e.preventDefault();
+				e.stopPropagation();
+				var r = el.getBoundingClientRect();
+				window.parent.postMessage(JSON.stringify({type: "noteAt", path: path(el), text: (el.textContent || "").replace(/\s+/g, " ").trim().substring(0, 80), x: r.left, y: r.bottom}), "*");
+			}, true);
+		})();
+	</script>
+	
+	<script>
+    	registerContentHandler("color1", function(c) {
+    		var r = parseInt(c.slice(1, 3), 16),
+		        g = parseInt(c.slice(3, 5), 16),
+		        b = parseInt(c.slice(5, 7), 16);
+    	
+    		var root = document.documentElement;
+	    	root.style.setProperty('--color-primary', r+','+g+','+b);
+	    	
+	    	var hsv = RGBtoHSV(r,g,b);
+	    	root.style.setProperty('--color-primary-light', HSVtoRGBString(hsv["h"], hsv["s"], 0.7));
+	    	root.style.setProperty('--color-primary-lighter', HSVtoRGBString(hsv["h"], hsv["s"], 0.9));
+	    	root.style.setProperty('--color-primary-dark', HSVtoRGBString(hsv["h"], hsv["s"], 0.45));
+	    	root.style.setProperty('--color-primary-darker', HSVtoRGBString(hsv["h"], hsv["s"], 0.3));
+	    	root.style.setProperty('--color-primary-black', HSVtoRGBString(hsv["h"], hsv["s"], 0.15));
+	    	root.style.setProperty('--color-primary-hover', HSVtoRGBString(hsv["h"], hsv["s"], Math.max(hsv["v"] - 0.1, 0)));
+	    	
+    		//jQuery(".button:not(.hollow-white):not(.cupmanager):not(.hollow-grey):not(.white)").css("background-color", c);
+    		//jQuery(".top-header .hamburger-wrap .hamburger").css("background-color", c);
+    		//jQuery("#logo-text").css("color", c);
+    	});
+    	
+    	registerContentHandler("color2", function(c) {
+		    var r = parseInt(c.slice(1, 3), 16),
+		        g = parseInt(c.slice(3, 5), 16),
+		        b = parseInt(c.slice(5, 7), 16);
+    	
+    		var root = document.documentElement;
+	    	root.style.setProperty('--color-tint', r+','+g+','+b);
+	    	
+	    	var hsv = RGBtoHSV(r,g,b);
+	    	root.style.setProperty('--color-tint-light', HSVtoRGBString(hsv["h"], hsv["s"], 0.7));
+	    	root.style.setProperty('--color-tint-dark', HSVtoRGBString(hsv["h"], hsv["s"], 0.45));
+	    	root.style.setProperty('--color-tint-darker', HSVtoRGBString(hsv["h"], hsv["s"], 0.3));
+		});
+
+	    registerContentHandler("websiteFonts", function(fonts) {
+	    	WebFont.load({
+            	google: {
+                	families: [fonts.button.font,  fonts.header.font,  fonts.menu.font, fonts.text.font]
+                },
+				active: function() {
+                }
+            });
+	        var root = document.documentElement;
+			root.style.setProperty('--font-button', fonts.button.font);
+			root.style.setProperty('--font-button-transform', fonts.button.uppercase ? "uppercase" : "none");
+			root.style.setProperty('--font-button-weight', fonts.button.weight);
+
+            root.style.setProperty('--font-header', fonts.header.font);
+			root.style.setProperty('--font-header-transform', fonts.header.uppercase ? "uppercase" : "none");
+			root.style.setProperty('--font-header-weight', fonts.header.weight);
+
+			root.style.setProperty('--font-menu', fonts.menu.font);
+			root.style.setProperty('--font-menu-transform', fonts.menu.uppercase ? "uppercase" : "none");
+			root.style.setProperty('--font-menu-weight', fonts.menu.weight);
+
+			root.style.setProperty('--font-text', fonts.text.font);
+			root.style.setProperty('--font-text-weight', fonts.text.weight);
+        });
+
+    </script>
+    
+        <style id="cm-shared-css"></style>
+        <script>
+    	registerContentHandler("shared-css", function(css) {
+    		document.getElementById("cm-shared-css").textContent = css || "";
+    	});
+    </script>
+        		
+		    	    	    		<link rel="icon" href="https://static.cupmanager.net/uploads/k/z/3Y4/nc_logo_original.png"/>
+		
+	
+</head>
+<body  >
+	
+	
+					
+
+
+
+<header class="header-container">
+    <div class="top-header">
+        <div class="grid-container">
+            <div class="grid-x">
+                <div class="cell shrink">
+                    	<figure>
+    <a href="https://norden-cup.se/2026/start" style="display: flex; height: 100%; align-items: center; max-width: 190px">
+        
+                        <img id="logo-image"  src="https://static.cupmanager.net/uploads/k/z/3Y4/nc_logo_original.png" alt="logo" >
+        <span id="logo-text" style="display:none;  opacity: 0; transition: opacity 1s; transform-origin: left center; white-space: pre; line-height: 16px; font-family: 'Open Sans';"
+            >Norden Cup</span>
+        
+        <script>
+            function fitLogoText() {
+                var textwidth = jQuery("#logo-text").width();
+                var textheight = jQuery("#logo-text").height();
+                var scalew = 190 / textwidth;
+                var scaleh = 70 / textheight;
+                var scale = Math.min(scalew, scaleh);
+                jQuery("#logo-text").css("transform", "scale("+scale+")");
+            }
+            // Initial page load
+            jQuery(function(){
+                WebFont.load({
+                    google: {
+                        families: ['Open Sans']
+                    }, 
+                    active: function() {
+                        fitLogoText();
+                        jQuery("#logo-text").css("opacity", 1);
+                    }
+                });
+            });
+            
+                    </script>
+    </a>
+</figure>                </div>
+                                
+                                    <div class="cell auto text-right">
+
+                        <nav class="header-nav" role="navigation">
+                            <ul>
+                                                                                                                                            <!-- Menu item with dropdown -->
+                                        <li class="  ">
+                                                                                        	<a href="https://norden-cup.se/2026/om-norden-cup">Om Norden Cup</a>
+                                                                                    </li>
+                                                                                                                                                <!-- Menu item with dropdown -->
+                                        <li class="  expandable">
+                                                                                        	<button>Deltagare</button>
+                                                <ul>
+                                                                                                            <li class=" "><a href="https://norden-cup.se/2026/alderklasser">Ålderklasser</a></li>
+                                                                                                            <li class=" "><a href="https://norden-cup.se/2026/avgifter--betalningar">Avgifter & Betalningar</a></li>
+                                                                                                            <li class=" "><a href="https://norden-cup.se/2026/transporter">Transporter</a></li>
+                                                                                                            <li class=" "><a href="https://norden-cup.se/2026/maltider--meny">Måltider & Meny</a></li>
+                                                                                                            <li class=" "><a href="https://norden-cup.se/2026/lakare--sjukvard">Läkare & Sjukvård</a></li>
+                                                                                                            <li class=" file pdf"><a href="https://static.cupmanager.net/uploads/Y/K/gO5/tavlingsbestammelser-norden-cup-rev-dec-261216.pdf">Tävlingsbestämmelser Norden Cup, Göteborg</a></li>
+                                                                                                            <li class=" file pdf"><a href="https://static.cupmanager.net/uploads/0/S/_g4/tavlingsbestammelser-norden-cup-open-2026.pdf">Tävlingsbestmmelser Norden Cup Open</a></li>
+                                                                                                            <li class=" file doc"><a href="https://static.cupmanager.net/uploads/z/C/Lb4/ordningsfareskrifter.docx">Ordningsföreskrifter</a></li>
+                                                                                                    </ul>
+                                                                                    </li>
+                                                                                                                                                <!-- Menu item with dropdown -->
+                                        <li class="  ">
+                                                                                        	<a href="https://norden-cup.se/2026/vanliga-fragor">Vanliga frågor</a>
+                                                                                    </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+
+                                <!-- Menu item with dropdown + expandable -->
+                                                                    <li><button class="expandable more">Mer...</button>
+                                        <ul>
+                                            <!-- "expanded" rotates arrow and sets state -->
+                                                                                                                                                                                                                                                                                                                                                                                                                                    <li class="  ">
+                                                    	
+                                                    	                                                         	<a href="https://norden-cup.se/2026/supporter">Supporter</a>
+                                                                                                            </li>
+                                                                                                                                                                                                <li class="  ">
+                                                    	
+                                                    	                                                         	<a href="https://norden-cup.se/2026/cuptrojor">Cuptröjor</a>
+                                                                                                            </li>
+                                                                                                                                                                                                <li class="expandable">
+                                                    	
+                                                    	                                                     	 	<button>Schema & Resultat <span class="expander"></span></button>
+                                                            <ul>
+                                                                                                                                    <li class=" "><a href="https://norden-cup.se/2026/result/clubs">Anmälda lag</a></li>
+                                                                                                                                    <li class=" "><a href="https://norden-cup.se/2026/result/categories">Klasser</a></li>
+                                                                                                                                    <li class=" "><a href="https://norden-cup.se/2026/result/latest">Senaste resultat</a></li>
+                                                                                                                                    <li class=" "><a href="https://norden-cup.se/2026/result/statistics">Statistik</a></li>
+                                                                                                                            </ul>
+                                                                                                            </li>
+                                                                                                                                                                                                <li class="  ">
+                                                    	
+                                                    	                                                         	<a href="https://norden-cup.se/2026/viktiga-datum">Viktiga datum</a>
+                                                                                                            </li>
+                                                                                                                                                                                                <li class="  ">
+                                                    	
+                                                    	                                                         	<a href="https://norden-cup.se/2026/result/map">Karta</a>
+                                                                                                            </li>
+                                                                                                                                        
+                                            <li>		</li>
+                                        </ul>
+                                    </li>
+                                                            </ul>
+                        </nav>
+
+                    </div>
+                    
+                    <div class="menu-actions" style="display:flex;">
+	                    	                    
+	                    		                    <div class="cell shrink" style="width: auto">
+		                        <div class="cta-wrap">
+		                            <a href="https://norden-cup.se/2026/reg/profile" class="button hollow-grey">Logga in</a>
+		                        </div>
+		                    </div>
+	                    
+	                    <div class="cell shrink" style="width: auto; margin-left: auto;">
+	                        <div class="hamburger-wrap" >
+	                            <button class="hamburger">
+	                                <span></span>
+	                                <span></span>
+	                                <span></span>
+	                            </button>
+	                        </div>
+	                    </div>
+	               </div>
+                            </div>
+        </div>
+    </div>
+</header>
+
+
+
+
+	<!-- Mobile navigation and overlay -->
+	<div class="mob-overlay"></div>
+	<div class="mob-nav">
+		<nav>
+			
+			<div class="mob-nav-main">
+				<div class="gradient-tint"></div>
+				<div class="color-tint"></div>
+				<div style="display: flex; gap: 4px; flex-direction: row;flex-flow: wrap;align-items: center; justify-content: center;">
+															<a href="https://norden-cup.se/2026/reg/profile" class="button system-action-button hollow-white" style="flex-grow: 1; max-width: 250px;">Redigera er anmälan</a>				</div>
+			</div>
+			<ul>
+				
+				<!-- "expanded" points arrow down and tells item is expanded-->
+									<li class="   ">
+						<a href="https://norden-cup.se/2026/om-norden-cup">
+							Om Norden Cup
+													</a>
+											</li>
+									<li class=" expandable ">
+						<a >
+							Deltagare
+							<span class="expander"></span>						</a>
+												<ul>
+															<li class=" "><a href="https://norden-cup.se/2026/alderklasser">Ålderklasser</a></li>
+															<li class=" "><a href="https://norden-cup.se/2026/avgifter--betalningar">Avgifter & Betalningar</a></li>
+															<li class=" "><a href="https://norden-cup.se/2026/transporter">Transporter</a></li>
+															<li class=" "><a href="https://norden-cup.se/2026/maltider--meny">Måltider & Meny</a></li>
+															<li class=" "><a href="https://norden-cup.se/2026/lakare--sjukvard">Läkare & Sjukvård</a></li>
+															<li class=" file pdf"><a href="https://static.cupmanager.net/uploads/Y/K/gO5/tavlingsbestammelser-norden-cup-rev-dec-261216.pdf">Tävlingsbestämmelser Norden Cup, Göteborg</a></li>
+															<li class=" file pdf"><a href="https://static.cupmanager.net/uploads/0/S/_g4/tavlingsbestammelser-norden-cup-open-2026.pdf">Tävlingsbestmmelser Norden Cup Open</a></li>
+															<li class=" file doc"><a href="https://static.cupmanager.net/uploads/z/C/Lb4/ordningsfareskrifter.docx">Ordningsföreskrifter</a></li>
+													</ul>
+											</li>
+									<li class="   ">
+						<a href="https://norden-cup.se/2026/vanliga-fragor">
+							Vanliga frågor
+													</a>
+											</li>
+									<li class="   ">
+						<a href="https://norden-cup.se/2026/supporter">
+							Supporter
+													</a>
+											</li>
+									<li class="   ">
+						<a href="https://norden-cup.se/2026/cuptrojor">
+							Cuptröjor
+													</a>
+											</li>
+									<li class=" expandable ">
+						<a >
+							Schema & Resultat
+							<span class="expander"></span>						</a>
+												<ul>
+															<li class=" "><a href="https://norden-cup.se/2026/result/clubs">Anmälda lag</a></li>
+															<li class=" "><a href="https://norden-cup.se/2026/result/categories">Klasser</a></li>
+															<li class=" "><a href="https://norden-cup.se/2026/result/latest">Senaste resultat</a></li>
+															<li class=" "><a href="https://norden-cup.se/2026/result/statistics">Statistik</a></li>
+													</ul>
+											</li>
+									<li class="   ">
+						<a href="https://norden-cup.se/2026/viktiga-datum">
+							Viktiga datum
+													</a>
+											</li>
+									<li class="   ">
+						<a href="https://norden-cup.se/2026/result/map">
+							Karta
+													</a>
+											</li>
+								<li>		</li>
+							</ul>
+			
+			
+			
+		</nav>
+	</div>
+
+	
+	<style>
+		ul li ul li ul li {
+			border-left: 24px solid #ebebeb;
+		}
+		ul li ul li.expanded ul {
+			display: block !important;
+		}
+		ul li ul li ul {
+			display: none !important;
+		}
+		
+		.mob-nav ul li ul li {
+			border-left: 24px solid #ebebeb;
+		}
+		.mob-nav ul li ul {
+			display: none !important;
+		}
+		.mob-nav ul li.expanded ul {
+			display: block !important;
+		}
+	</style>
+
+<script>
+		jQuery(function() {
+			jQuery(".expandable").on("click", function(e) {
+				console.log(e);
+				var li = jQuery(e.target).closest(".expandable");
+				var button = li.children()[0];
+				// jQuery(".expandable").not(li).removeClass("expanded");
+				li.toggleClass("expanded");
+				button.ariaExpanded = li.hasClass("expanded");
+			});
+		});
+	</script>	
+	  
+
+						<div id="includedTemplate">						
+			
+						
+					
+						<div id="cupman" >
+				
+		
+					<div id="cupman" >
+				
+		
+		
+		
+			
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Oswald:wght@400;700&family=Rajdhani:wght@400;600;700&family=Square+Peg&display=swap" rel="stylesheet">
+
+
+
+
+				<link rel="stylesheet" href="https://static.cupmanager.net/apps/cm-results/build/static/css/2.7212ec57.chunk.css" />
+					<link rel="stylesheet" href="https://static.cupmanager.net/apps/cm-results/build/static/css/main.6d1de88f.chunk.css" />
+		
+<script>
+	var magicButton_reuseWebsocket = true;
+</script>
+
+<div id="root">
+	
+</div>
+<script>
+		window.cm_results_props = {
+		baseUrl: '/2026/result',
+		tournamentId: 76037575,  
+		lang: "sv"
+	};
+</script>
+			<script src="https://static.cupmanager.net/apps/cm-results/build/static/js/runtime-main.5013f799.js" ></script>
+					<script src="https://static.cupmanager.net/apps/cm-results/build/static/js/2.df963581.chunk.js" ></script>
+					<script src="https://static.cupmanager.net/apps/cm-results/build/static/js/main.1ff855de.chunk.js" ></script>
+	
+					</div>
+			
+					</div>
+			<!-- url:result -->
+<script>
+			jQuery(function() {
+			checkSSO(function(result) {
+				if (result && result.status==0 && result.isWebAdmin) {
+											jQuery("#adminLoginButton")
+							.text("Adminläge");
+									}
+			});
+		});
+	</script>
+
+
+												<!-- Section: Footer Nav -->
+	<section>
+		<div class="footer-nav">
+
+			<div class="grid-container">
+				<div class="grid-x">
+
+					<div class="cell small-12 medium-6 large-3 nav-facebook">
+						<nav>
+																																				 
+														
+														
+							<h2 class="nav-1">Sociala medier</h2>
+							
+							<!--<div id="instagramDiv" style="padding: 0 10px; position:relative; display:none" >
+																	<img src="https://static.cupmanager.net/images/website/instagram.png?v=1" style="height:60px;margin-bottom: 10px;">
+									<img src="https://static.cupmanager.net/images/website/instagram2.png?v=1" style="height:53px;margin-left: 10px;margin-bottom: 10px;">
+									<div style="clear:both"></div>
+																<div id="instagramTagsDiv" style="font-size: 17px; width: 100%; text-align: center;     color: #0e45cd;">
+																	</div>
+								<hr />
+							</div>-->
+							
+															<div id="facebookDiv" style="overflow: hidden; margin-right: 10px">
+																			<a href="https://www.facebook.com/profile.php?id=100054570904091" class="button white socialmedia-large facebook">
+			                           	 	<svg width="36" height="35" xmlns="http://www.w3.org/2000/svg">
+			                                    <defs/>
+			                                    <g transform="translate(.088)" fill="none" fill-rule="evenodd">
+			                                    <circle class="circle" cx="17.5" cy="17.5" r="17.5"/>
+			                                    </g>
+			                                </svg>
+			                                <span>Facebook</span>
+			                            </a>
+										<div class="fb-page" style="display:none; margin-bottom: 20px" id="facebookUrl" data-href="https://www.facebook.com/profile.php?id=100054570904091" data-show-posts="true" data-width="" data-height="350" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="false"><blockquote cite="$cup.facebookLikeUrl" class="fb-xfbml-parse-ignore"><a href="$cup.facebookLikeUrl">Norden Cup</a></blockquote></div>
+										
+										<script>
+											window.loadFacebookSDK = function() {
+												if (getCookieConsent()) {
+												    if (window.fbSDKLoaded) return; // prevent duplicate loading
+												
+												    const fbScript = document.createElement('script');
+												    fbScript.async = true;
+												    fbScript.defer = true;
+												    fbScript.crossOrigin = "anonymous";
+												    fbScript.src = "https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v8.0&appId=103653199674536&autoLogAppEvents=1";
+												    document.head.appendChild(fbScript);
+												
+												    window.fbSDKLoaded = true;
+												    
+												    setTimeout(function()  {
+													    $(".socialmedia-large.facebook").hide();
+													    $(".fb-page").show();
+												    }, 100);
+											    }
+											}
+											window.loadFacebookSDK();
+										</script>
+																	</div>
+								<script>
+									var instagramUserId = "$cup.instagramUserId";
+									var instagramTags = "$cup.instagramTags";
+									
+									registerContentHandler("facebookUrl", function(facebookUrl) {
+										// console.log(facebookUrl);
+										// facebookUrl = facebookUrl || "https://facebook.com/cupmanager";
+										var div = jQuery("#facebookDiv");
+										if (facebookUrl) { 
+											div.html('<iframe id="facebookUrl" src="https://www.facebook.com/plugins/page.php?href='+facebookUrl+'&show_posts=true&width=340&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId=149683318459660" width="340" height="500" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowTransparency="true" allow="encrypted-media"></iframe>');
+											div.show();
+										} else {
+											div.hide();
+										}
+									});
+									
+									registerContentHandler("instagramUserId", function(id) {
+										instagramUserId = id;
+										var div = jQuery("#instagramDiv");
+										if (instagramUserId || instagramTags) {
+											div.show();
+											jQuery("#facebook_header").hide();
+											jQuery("#facebook_instagram_header").show();
+										} else {
+											div.hide();
+											jQuery("#facebook_header").show();
+											jQuery("#facebook_instagram_header").hide();
+										}
+									});
+									
+									registerContentHandler("instagramTags", function(tags) {
+									console.log("instagramtags", tags);
+										instagramTags = tags.join(",");
+										var div = jQuery("#instagramDiv");
+										if (instagramUserId || instagramTags) {
+											div.show();
+											jQuery("#facebook_header").hide();
+											jQuery("#facebook_instagram_header").show();
+											
+											var tagsdiv = jQuery("#instagramTagsDiv");
+											tagsdiv.html("");
+											if (instagramTags) {
+												for (tag of tags) {
+													var a = jQuery("<a/>");
+													a.attr("href", "https://www.instagram.com/explore/tags/WHATEVER/");
+													a.html(tag);
+													tagsdiv.append(a);
+													tagsdiv.append(" ");
+												}
+											}
+										} else {
+											div.hide();
+											jQuery("#facebook_header").show();
+											jQuery("#facebook_instagram_header").hide();
+										}
+									});
+								</script>
+														
+							
+							<div style="margin-top: 0px">
+									                            
+	                            	                            
+	                            	                            
+	                            		                            <a href="https://www.instagram.com/norden_cup" class="button white socialmedia-large instagram">
+		                           	 	<svg width="36" height="35" xmlns="http://www.w3.org/2000/svg">
+		                                    <defs/>
+		                                    <g transform="translate(.088)" fill="none" fill-rule="evenodd">
+		                                    <circle class="circle" cx="17.5" cy="17.5" r="17.5"/>
+		                                    </g>
+		                                </svg>
+		                                <span>Instagram</span>
+		                            </a>
+		                         	                            
+	                            	                            
+	                            	                            
+	                            	                                                        <div>
+                            
+							
+						</nav>
+					</div>
+					
+					<div class="cell small-12 medium-6 large-3 nav-contact">
+						<nav>
+							<h2 class="nav-3">Kontaktinformation</h2>
+							<div id="contact-info">
+																		                        		
+
+
+		                           															<p><span style="letter-spacing: 0px;">Norden Cup arrangeras av Kärra HF</span></p>
+																					<p><b>Frågor mailas till</b><a href="mailto:nordencup@karrahf.se" target="_new"><br />nordencup@karrahf.se</a></p>
+																					<p><strong>Cupgeneral &amp; tävlingsansvarig</strong><br />Magnus Björklund<br /><a href="tel:+46%2070%20760%2067%2047" target="_new">+46 70 760 67 47</a><br /><a href="mailto:magnus@karrahf.se" target="_new">magnus@karrahf.se</a></p>
+																					<p><strong>Web &amp; systemansvarig</strong><br />Sten Löfgren<br /><a href="tel:+46%2070%20754%2032%2031" target="_new">+46 70 754 32 31</a></p>
+																					<p><b>Adress</b><br />Kärra HF - Lillekärrshallen<br />Lillekärr Norra 193<br />425 35 Hisings Kärra<br />SWEDEN</p>
+																					<p><br /></p>
+																							</div>
+                            <script>
+                                registerContentHandler("contact-info", function(c) {
+                                	console.log("content handler contact info", c);
+                                    jQuery("#contact-info").html(c);
+                                });
+                            </script>
+							
+							<ul>
+																	<li>
+										<a target="_new" href="https://norden-cup.se/sv/privacy-policy">
+										Privacy policy
+										</a>
+									</li>
+																
+								<div id="hasCookieConsent" style="display:none">
+									Du har godkänt cookies <button onclick="showCookieConsentBanner(true)">Uppdatera</button>
+								</div>
+								<div id="hasNoCookieConsent" style="display:none">
+									Du har inte godkänt cookies <button onclick="showCookieConsentBanner(true)">Uppdatera</button>
+								</div>
+								<script>
+									window.updateFooterCookiesConsent = function() {
+										if (getCookieConsent()) {
+											$("#hasCookieConsent").show();
+											$("#hasNoCookieConsent").hide();
+										}
+										if (!getCookieConsent()) {
+											$("#hasNoCookieConsent").show();
+											$("#hasCookieConsent").hide();
+										}
+									}
+									window.updateFooterCookiesConsent();
+									
+																			requestCookieConsent(); // This triggers the cookie banner if needed
+																		
+								</script>
+								
+							</ul>
+						</nav>
+					</div>
+
+					<div class="cell small-12 medium-6 large-3 nav-cup">
+						<nav>
+							<h2 class="nav-2">Cup</h2>
+							<ul>
+																
+																									<li><a href="https://norden-cup.se/2026/result/clubs">Anmälda lag</a></li>
+																																		<li><a href="https://norden-cup.se/2026/result/map">Karta</a></li>
+																																												<li><a href="https://norden-cup.se/2026/result/">Schedule & Results</a></li>
+																																		<li>&nbsp;</li>
+																															</ul>
+						</nav>
+					</div>
+
+
+					<div class="cell small-12 medium-6 large-3 nav-highlight">
+						<nav>
+							<h2 class="nav-4">Lagpanel</h2>
+							<ul>
+																<li><a href="https://norden-cup.se/2026/reg/profile">Logga in till ditt konto</a>															</ul>
+						</nav>
+											</div>
+
+				</div>
+			</div>
+
+		</div>
+	</section>								<!-- footer sponsors -->
+			<section class="partners">
+    		<div class="footer-sponsors" >
+    			<div class="grid-container">
+    				<div class="grid-x">
+		    					    				<div class="cell small-4 medium-3 large-2"> 
+			    				<a class="sponsorType_Sponsor" href="https://www.hummelsport.se/" target="_new"><!--
+									--><img src="https://static.cupmanager.net/uploads/V/0/vh4/1.png?v=13749" title="Hummel" alt="Hummel" /><!--
+								--></a>
+							</div>
+		    					    				<div class="cell small-4 medium-3 large-2"> 
+			    				<a class="sponsorType_Sponsor" href="https://www.scandichotels.com/sv" target="_new"><!--
+									--><img src="https://static.cupmanager.net/uploads/V/D/DY4/scandic.jpg?v=13749" title="Scandic Hotels" alt="Scandic Hotels" /><!--
+								--></a>
+							</div>
+		    					    				<div class="cell small-4 medium-3 large-2"> 
+			    				<a class="sponsorType_Sponsor" href="https://www.stadium.se/" target="_new"><!--
+									--><img src="https://static.cupmanager.net/uploads/d/0/vh4/3.png?v=13749" title="Stadium" alt="Stadium" /><!--
+								--></a>
+							</div>
+		    					    		</div>
+    			</div>
+    		</div>
+		</div>
+				
+	<!-- Footer -->
+	<footer>
+		<div class="footer">
+			<!-- Section: Cupmanager -->
+			<section>
+				<div class="footer-bar">
+
+					<div class="grid-container">
+						<div class="grid-x align-middle align-center">
+
+							<div class="cell small-12 medium-12 large-3 small-order-3 medium-order-3 large-order-1">
+																																			<a href="https://norden-cup.se/2026,admin/admin" id="adminLoginButton" class="button cupmanager" style="white-space: nowrap;">
+										Logga in
+									</a>
+															</div>
+
+							<div class="cell  small-12 medium-8 large-6 small-order-2 medium-order-2">
+								<header>
+				                  <div class="cupmanager-logo-container">
+                            		<a target="_new" href="https://cupmanager.net/">
+                              			<img src="https://static.cupmanager.net/thimmayya/images/cupmanager_dark.svg" alt="CupManager">
+                            		</a>
+				            	  </div>
+								  <p>
+				                    We are proud that Norden Cup is powered by <a target="_new" href="https://cupmanager.net">Cup Manager</a> and <a target="_new" href="https://cupinvite.com">CupInvite.com</a>. 
+				                    We also simplify sports with <a target="_new" href="https://superinvite.com/">SuperInvite</a>.
+				                  </p>
+								</header>
+				                <div class="footer-logos">
+				                  <a target="_new" href="https://superinvite.com/">
+				                    <img src="https://static.cupmanager.net/thimmayya/images/superinvite.svg" alt="SuperInvite">
+				                  </a>
+				                  
+				                  <a target="_new" href="https://cupinvite.com/">
+				                    <img src="https://static.cupmanager.net/thimmayya/images/cupinvite.svg" alt="Cup Invite">
+				                  </a>
+				                </div>
+							</div>
+              
+							<div class="cell  small-12 medium-3 large-3 small-order-1 medium-order-3 large-order-3">
+							</div>
+              
+						</div>
+					</div>
+
+				</div>
+			</section>
+
+		</div>
+	</footer>
+	
+	
+	
+	<script>
+		jQuery(document).ready(function($) {
+			var hamburger = document.getElementsByClassName("hamburger");
+			var hamburgerstatus = document.querySelector(".hamburger");
+			var menu = document.querySelector('.mob-nav');
+			var overlay = document.querySelector('.mob-overlay');
+		
+			var toggleNav = function() {
+				menu.classList.toggle('menu-open');
+				overlay.classList.toggle('menu-open');
+				hamburgerstatus.classList.toggle('open');
+			};
+		
+			for (var i = 0; i < hamburger.length; i++) {
+				hamburger[i].addEventListener('click', toggleNav, false);
+			}
+			
+			if( overlay ){
+				overlay.addEventListener("click", toggleNav, false);
+			}
+		});
+	</script>
+	
+	
+	
+	<!-- 
+	Page information: 
+	Generated: Thu Dec 17 00:16:08 CET 2026
+	CacheKeys:
+			CacheKey{webPage:[],cupId:76037567}, 
+			CacheKey{persistant:[],cupId:76037567}, 
+	-->
+				<script src="https://parts.cupmanager.net/magicbutton.js"></script>
+	</body>
+</html>
