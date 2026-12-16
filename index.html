@@ -140,7 +140,8 @@ const LS = { room: "nc-room", name: "nc-name" };
 const params = new URLSearchParams(location.search);
 let room = params.get("r") || localStorage.getItem(LS.room) || "";
 let name = localStorage.getItem(LS.name) || "";
-let data = { lists: {}, matches: {} };
+let data = { lists: {}, matches: {}, cup: null };
+const isSpecial = t => t === "kamper" || t === "cup";
 let tab = null;
 let seeded = false;
 let watching = false;
@@ -156,7 +157,7 @@ function start() {
   if (!watching) {
     watching = true;
     B.watch(`rooms/${room}`, v => {
-      data = { lists: v?.lists || {}, matches: v?.matches || {} };
+      data = { lists: v?.lists || {}, matches: v?.matches || {}, cup: v?.cup || null };
       if (!seeded) {
         seeded = true;
         if (!data.lists[me()]) seed();
@@ -202,13 +203,14 @@ function render() {
   const firstRender = !document.getElementById("app");
 
   const people = Object.keys(data.lists).sort((x, y) => (x === me() ? -1 : y === me() ? 1 : x.localeCompare(y)));
-  if (tab !== "kamper" && tab !== me() && !people.includes(tab)) tab = people[0] || me();
+  if (!isSpecial(tab) && tab !== me() && !people.includes(tab)) tab = people[0] || me();
 
   const tabs = people.map(k => `<button data-tab="${esc(k)}" class="${tab === k ? "on" : ""}">${esc(data.lists[k].name || k)}${k === me() ? " (deg)" : ""}</button>`).join("")
-    + `<button data-tab="kamper" class="${tab === "kamper" ? "on" : ""}">⚽ Kamper</button>`;
+    + `<button data-tab="kamper" class="${tab === "kamper" ? "on" : ""}">⚽ Kamper</button>`
+    + `<button data-tab="cup" class="${tab === "cup" ? "on" : ""}">🏆 Resultater</button>`;
 
   let progress;
-  if (tab !== "kamper" && data.lists[tab]) {
+  if (!isSpecial(tab) && data.lists[tab]) {
     const its = Object.values(data.lists[tab].items || {});
     const d = its.filter(i => i.d).length;
     progress = `<div>${d} av ${its.length} ferdig</div><div class="bar"><div style="width:${its.length ? 100 * d / its.length : 0}%"></div></div>`;
@@ -219,12 +221,12 @@ function render() {
       <div><button class="small" id="share">Del</button> <button class="small" id="leave">Bytt</button></div></div>
     ${configured ? "" : `<div style="font-size:.8rem;opacity:.9">Lokal modus (ikke delt)</div>`}
     ${progress}<nav>${tabs}</nav></header>
-    <main id="app">${tab === "kamper" ? matchesHtml() : listHtml(tab)}</main>`;
+    <main id="app">${tab === "kamper" ? matchesHtml() : tab === "cup" ? cupHtml() : listHtml(tab)}</main>`;
 
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
   document.getElementById("share").onclick = share;
   document.getElementById("leave").onclick = () => { localStorage.removeItem(LS.room); localStorage.removeItem(LS.name); location.href = location.pathname; };
-  if (tab === "kamper") bindMatches(); else bindList(openCats, firstRender);
+  if (tab === "kamper") bindMatches(); else if (tab === "cup") bindCup(); else bindList(openCats, firstRender);
 
   if (keep) {
     const el = document.querySelector(`[data-keep="${CSS.escape(keep.k)}"]`);
@@ -318,6 +320,146 @@ function bindMatches() {
     e.target.reset();
   };
 }
+
+// ---- Resultater fra norden-cup.se (best-effort skraping, delt via Firebase) ----
+const CUP_START = "https://norden-cup.se/2026/result/team/81287393";
+const CUP_TEAM = /n[æe]rb[øo]/i;
+const PROXIES = [u => u, u => `https://corsproxy.io/?${encodeURIComponent(u)}`, u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`];
+let cupBusy = false, cupMsg = "", cupFilter = "", cupOnly = true;
+
+async function getHtml(u) {
+  for (const p of PROXIES) {
+    try {
+      const r = await fetch(p(u), { cache: "no-store" });
+      if (!r.ok) continue;
+      const t = await r.text();
+      if (t.length > 300) return t;
+    } catch {}
+  }
+  throw new Error("Kunne ikke hente " + u);
+}
+
+const DATE_RE = /\d{4}-\d{2}-\d{2}|\d{1,2}\.?\s+(?:jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)\w*|(?:mån|tis|ons|tors|fre|lör|sön)\w*\.?\s*\d{0,2}/i;
+const TIME_RE = /^\s*([01]?\d|2[0-3])[:.]([0-5]\d)\s*$/;
+const SCORE_RE = /^\s*(\d+)\s*[-–:]\s*(\d+)\s*$/;
+
+function parseMatches(doc) {
+  const out = []; let date = "";
+  doc.querySelectorAll("h1,h2,h3,h4,h5,caption,tr").forEach(el => {
+    const cells = el.tagName === "TR" ? [...el.children].map(c => c.textContent.replace(/\s+/g, " ").trim()).filter(Boolean) : [el.textContent.replace(/\s+/g, " ").trim()];
+    if (!cells.length) return;
+    if (cells.length === 1) { if (cells[0].length < 60 && DATE_RE.test(cells[0])) date = cells[0]; return; }
+    let t = "", s = "", teams = [];
+    for (const c of cells) {
+      if (!t && TIME_RE.test(c)) t = c.replace(".", ":");
+      else if (!s && SCORE_RE.test(c) && /[-–]/.test(c)) s = c;
+      else if (!s && t && SCORE_RE.test(c)) s = c;
+      else if (/[A-Za-zÅÄÖåäöÆØæø]{2}/.test(c) && c.length < 60) {
+        const m = c.match(/^(.+?)\s+[-–]\s+(.+)$/);
+        if (m && !teams.length) teams.push(m[1], m[2]); else teams.push(c);
+      }
+    }
+    if (teams.length >= 2 && (t || s)) out.push({ d: date, t, a: teams[0], b: teams[1], s, h: teams.slice(2).join(" · ") });
+  });
+  return out;
+}
+
+function pageLinks(doc, base) {
+  const set = new Set();
+  doc.querySelectorAll("a[href]").forEach(a => {
+    try {
+      const u = new URL(a.getAttribute("href"), base); u.hash = "";
+      if (u.host === new URL(CUP_START).host && /\/result\//.test(u.pathname) && !/categories\/?$/.test(u.pathname)) set.add(u.href);
+    } catch {}
+  });
+  return [...set];
+}
+
+const pageTitle = (doc, url) => (doc.querySelector("h1,h2")?.textContent || doc.title || url).replace(/\s+/g, " ").trim().slice(0, 80);
+
+async function crawl(discover) {
+  const prev = cupData();
+  let queue = discover || !prev ? [CUP_START] : prev.pages.map(p => p.url);
+  const seen = new Set(), pages = [];
+  const MAX = 30;
+  let depth = 0;
+  while (queue.length && seen.size < MAX) {
+    const batch = [...new Set(queue)].filter(u => !seen.has(u)).slice(0, MAX - seen.size);
+    batch.forEach(u => seen.add(u));
+    queue = [];
+    const res = await Promise.allSettled(batch.map(async u => {
+      const doc = new DOMParser().parseFromString(await getHtml(u), "text/html");
+      return { url: u, title: pageTitle(doc, u), matches: parseMatches(doc), links: pageLinks(doc, u) };
+    }));
+    res.forEach((r, i) => {
+      if (r.status === "fulfilled") {
+        pages.push({ url: r.value.url, title: r.value.title, matches: r.value.matches });
+        if ((discover || !prev) && depth < 2) queue.push(...r.value.links);
+      } else pages.push({ url: batch[i], title: "Feilet", matches: [], err: String(r.reason?.message || r.reason) });
+    });
+    depth++;
+    cupMsg = `Hentet ${seen.size} sider …`; if (tab === "cup") render();
+  }
+  return pages;
+}
+
+function cupData() { try { return data.cup?.json ? JSON.parse(data.cup.json) : null; } catch { return null; } }
+
+async function refreshCup(discover) {
+  if (cupBusy) return;
+  cupBusy = true; cupMsg = "Henter …"; if (tab === "cup") render();
+  try {
+    const pages = await crawl(discover);
+    const n = pages.reduce((a, p) => a + p.matches.length, 0);
+    await B.set(`rooms/${room}/cup`, { at: Date.now(), json: JSON.stringify({ pages }) });
+    cupMsg = n ? "" : "Fant sider, men ingen kamper ble gjenkjent. Se «Feilsøking» nederst.";
+  } catch (e) { cupMsg = "Feil: " + e.message; }
+  cupBusy = false; if (tab === "cup") render();
+}
+
+function cupHtml() {
+  const c = cupData();
+  const f = cupFilter.toLowerCase();
+  const show = m => (!cupOnly || CUP_TEAM.test(m.a + m.b)) && (!f || (m.a + " " + m.b + " " + m.h).toLowerCase().includes(f));
+  const row = m => {
+    const hl = CUP_TEAM.test(m.a + m.b) ? ` style="background:#eef5ff"` : "";
+    return `<div class="card match"${hl}><div class="time">${esc(m.t || "–")}</div>
+      <div class="info"><b>${esc(m.a)} – ${esc(m.b)}</b><small>${[m.d, m.h].filter(Boolean).map(esc).join(" · ")}</small></div>
+      <div style="font-weight:700">${esc(m.s || "")}</div></div>`;
+  };
+  let body = "";
+  if (c) {
+    const seen = new Set();
+    for (const p of c.pages) {
+      const ms = p.matches.filter(m => { const k = [m.d, m.t, m.a, m.b].join("|"); if (seen.has(k)) return false; seen.add(k); return show(m); });
+      if (ms.length) body += `<div class="day">${esc(p.title)}</div>` + ms.map(row).join("");
+    }
+    if (!body) body = `<p style="color:var(--muted)">Ingen kamper å vise${cupOnly ? " (prøv å skru av «Bare Nærbø»)" : ""}.</p>`;
+  } else body = `<p style="color:var(--muted)">Ingen data hentet ennå. Trykk «Oppdater».</p>`;
+  const at = data.cup?.at ? new Date(data.cup.at).toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" }) : "–";
+  const dbg = c ? c.pages.map(p => `<div style="font-size:.8rem;margin:4px 0"><b>${p.matches.length}</b> · ${esc(p.title)}<br><span style="color:var(--muted);word-break:break-all">${esc(p.url)}${p.err ? " – " + esc(p.err) : ""}</span></div>`).join("") : "";
+  return `<div class="card" style="padding:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn" id="cup-refresh" ${cupBusy ? "disabled" : ""}>↻ Oppdater</button>
+      <span style="color:var(--muted);font-size:.85rem">Sist: ${at} · automatisk hvert minutt</span>
+      <label style="flex-basis:100%"><input type="checkbox" id="cup-only" ${cupOnly ? "checked" : ""}> Bare Nærbø</label>
+      <input data-keep="cup-filter" id="cup-filter" style="flex-basis:100%" placeholder="Filtrer på lag eller hall …" value="${esc(cupFilter)}">
+    </div>
+    ${cupMsg ? `<div class="warn">${esc(cupMsg)}</div>` : ""}
+    ${body}
+    <details class="card" style="margin-top:16px"><summary>Feilsøking <small>${c ? c.pages.length : 0} sider</small></summary>
+      <div style="padding:0 14px 14px">${dbg}<button class="btn grey" id="cup-discover" ${cupBusy ? "disabled" : ""}>Søk etter nye sider</button></div></details>`;
+}
+
+function bindCup() {
+  document.getElementById("cup-refresh").onclick = () => refreshCup(false);
+  document.getElementById("cup-discover").onclick = () => refreshCup(true);
+  document.getElementById("cup-only").onchange = e => { cupOnly = e.target.checked; render(); };
+  document.getElementById("cup-filter").oninput = e => { cupFilter = e.target.value; render(); };
+}
+
+// Auto-oppdatering hvert minutt når Resultater-fanen er åpen
+setInterval(() => { if (tab === "cup" && !document.hidden) refreshCup(false); }, 60000);
+window.__cup = { parseMatches };
 
 start();
 </script>
