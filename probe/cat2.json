@@ -1,0 +1,3556 @@
+{
+  "responses": {
+    "Team({id:86176110})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:86176110})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:86176110})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:86176110})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:86176110})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:86176110})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:86176110})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:86176110})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:86176110})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:86166561})"
+        },
+        "accommodation": {
+          "href": "Team({id:86176110})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:86176110})"
+        },
+        "statistics": {
+          "href": "Team({id:86176110})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:86176110})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:86176110})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Aalborg KFUM F14 EA",
+          "suffix": "",
+          "clubName": "Aalborg KFUM",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:86176110})$matches"
+        },
+        "id": 86176110,
+        "description": {
+          "href": "Team({id:86176110})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.012914
+    },
+    "Division({id:76078926})": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            76078926
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Conference",
+        "pseudoTeams": {
+          "href": "Division({id:76078926})$pseudoTeams"
+        },
+        "extraMatches": {
+          "href": "Division({id:76078926})$extraMatches"
+        },
+        "size": 4,
+        "table": {
+          "href": "Division({id:76078926})$table"
+        },
+        "rounds": {
+          "href": "Division({id:76078926})$rounds"
+        },
+        "name": {
+          "en": "Grupp C"
+        },
+        "matches": {
+          "href": "Division({id:76078926})$matches"
+        },
+        "id": 76078926,
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        },
+        "stage": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})"
+        },
+        "finished": {
+          "href": "Division({id:76078926})$finished"
+        }
+      },
+      "auditResolveTimeMs": 0.003335
+    },
+    "Division({id:76078926})$table": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            76078926
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Division$ConferenceTable",
+        "rows": [
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Vålerenga"
+            },
+            "team": {
+              "href": "Team({id:79321007})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Skånela IF"
+            },
+            "team": {
+              "href": "Team({id:79714192})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Fjellhammer IL"
+            },
+            "team": {
+              "href": "Team({id:81861688})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Aalborg KFUM"
+            },
+            "team": {
+              "href": "Team({id:86176110})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          }
+        ],
+        "inheritResults": false,
+        "inheritInternalResults": false,
+        "hasFixedRanks": false,
+        "hasTiedTeams": true,
+        "pointsWin": 2,
+        "pointsLoss": 0,
+        "pointsTie": 1
+      },
+      "auditResolveTimeMs": 35.024316
+    },
+    "Division({id:76078940})$table": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            76078940
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Division$ConferenceTable",
+        "rows": [
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Hammarby IF HF"
+            },
+            "team": {
+              "href": "Team({id:79371101})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Åhus Handboll"
+            },
+            "team": {
+              "href": "Team({id:79371115})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Ski IL Håndball"
+            },
+            "team": {
+              "href": "Team({id:79398512})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "HK Eskil"
+            },
+            "team": {
+              "href": "Team({id:79663066})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Flint Tønsberg Håndball"
+            },
+            "team": {
+              "href": "Team({id:84989329})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          }
+        ],
+        "inheritResults": false,
+        "inheritInternalResults": false,
+        "hasFixedRanks": false,
+        "hasTiedTeams": true,
+        "pointsWin": 2,
+        "pointsLoss": 0,
+        "pointsTie": 1
+      },
+      "auditResolveTimeMs": 45.960057
+    },
+    "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$name": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": "Gruppspel",
+      "auditResolveTimeMs": 0.001091
+    },
+    "Team({id:79321007})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:79321007})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:79321007})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:79321007})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:79321007})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:79321007})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:79321007})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:79321007})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:79321007})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:79317328})"
+        },
+        "accommodation": {
+          "href": "Team({id:79321007})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:79321007})"
+        },
+        "statistics": {
+          "href": "Team({id:79321007})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:79321007})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:79321007})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Vålerenga F14 EA",
+          "clubName": "Vålerenga",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:79321007})$matches"
+        },
+        "id": 79321007,
+        "description": {
+          "href": "Team({id:79321007})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.014876
+    },
+    "Division({id:76079031})": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            76079031
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Playoff",
+        "ladder": {
+          "href": "Division({id:76079031})$ladder"
+        },
+        "rounds": {
+          "href": "Division({id:76079031})$rounds"
+        },
+        "name": {
+          "en": "Champions League"
+        },
+        "matches": {
+          "href": "Division({id:76079031})$matches"
+        },
+        "id": 76079031,
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        },
+        "stage": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})"
+        },
+        "finished": {
+          "href": "Division({id:76079031})$finished"
+        }
+      },
+      "auditResolveTimeMs": 0.001776
+    },
+    "Category({categoryId:76037774,tournamentId:76037575})$stages": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": [
+        {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})"
+        },
+        {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})"
+        },
+        {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+        }
+      ],
+      "auditResolveTimeMs": 68.873969
+    },
+    "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Stage",
+        "previousStages": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$previousStages"
+        },
+        "nextStages": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$nextStages"
+        },
+        "isSingleConference": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$isSingleConference"
+        },
+        "stageTeamConferences": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$stageTeamConferences"
+        },
+        "realTeams": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$realTeams"
+        },
+        "rankings": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$rankings"
+        },
+        "categoryId": 76037774,
+        "pseudoStageTeams": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$pseudoStageTeams"
+        },
+        "teams": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$teams"
+        },
+        "divisions": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$divisions"
+        },
+        "periodLengths": [
+          20,
+          20
+        ],
+        "schedulePublished": true,
+        "lotPublished": true,
+        "statistics": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$statistics"
+        },
+        "name": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$name"
+        },
+        "type": "playoff",
+        "matches": {
+          "href": "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$matches"
+        },
+        "id": 76078023,
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        },
+        "rank": 2
+      },
+      "auditResolveTimeMs": 0.044643
+    },
+    "Division({id:89371710})$table": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            89371710
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Division$ConferenceTable",
+        "rows": [
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "sv": "3:an i Grupp A",
+              "en": "3:rd in Group A"
+            },
+            "pseudoTeam": {
+              "href": "PseudoTeam({id:76078901})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "sv": "3:an i Grupp C",
+              "en": "3:rd in Group C"
+            },
+            "pseudoTeam": {
+              "href": "PseudoTeam({id:76078929})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "sv": "3:an i Grupp D",
+              "en": "3:rd in Group D"
+            },
+            "pseudoTeam": {
+              "href": "PseudoTeam({id:76078943})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "sv": "3:an i Grupp B",
+              "en": "3:rd in Group B"
+            },
+            "pseudoTeam": {
+              "href": "PseudoTeam({id:76078915})"
+            }
+          }
+        ],
+        "inheritResults": false,
+        "inheritInternalResults": false,
+        "hasFixedRanks": false,
+        "hasTiedTeams": false,
+        "pointsWin": 2,
+        "pointsLoss": 0,
+        "pointsTie": 1
+      },
+      "auditResolveTimeMs": 57.070978
+    },
+    "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$divisions": {
+      "cachetags": [
+        {
+          "taint": [
+            "match",
+            "match_plan"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": [
+        {
+          "href": "Division({id:76916039})"
+        },
+        {
+          "href": "Division({id:76916073})"
+        },
+        {
+          "href": "Division({id:89371710})"
+        },
+        {
+          "href": "Division({id:89371840})"
+        }
+      ],
+      "auditResolveTimeMs": 0.045788
+    },
+    "Team({id:80622233})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:80622233})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:80622233})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:80622233})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:80622233})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:80622233})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:80622233})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:80622233})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:80622233})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:79511529})"
+        },
+        "accommodation": {
+          "href": "Team({id:80622233})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:80622233})"
+        },
+        "statistics": {
+          "href": "Team({id:80622233})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:80622233})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:80622233})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Njård F14 EA",
+          "suffix": "",
+          "clubName": "Njård",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:80622233})$matches"
+        },
+        "id": 80622233,
+        "description": {
+          "href": "Team({id:80622233})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.015085
+    },
+    "Division({id:76916073})": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            76916073
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Playoff",
+        "ladder": {
+          "href": "Division({id:76916073})$ladder"
+        },
+        "rounds": {
+          "href": "Division({id:76916073})$rounds"
+        },
+        "name": {
+          "en": "Slutspel"
+        },
+        "matches": {
+          "href": "Division({id:76916073})$matches"
+        },
+        "id": 76916073,
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        },
+        "stage": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+        },
+        "finished": {
+          "href": "Division({id:76916073})$finished"
+        }
+      },
+      "auditResolveTimeMs": 8.31E-4
+    },
+    "Team({id:81287393})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:81287393})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:81287393})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:81287393})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:81287393})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:81287393})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:81287393})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:81287393})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:81287393})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:81132086})"
+        },
+        "accommodation": {
+          "href": "Team({id:81287393})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:81287393})"
+        },
+        "statistics": {
+          "href": "Team({id:81287393})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:81287393})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:81287393})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Nærbø IL F14 EA",
+          "clubName": "Nærbø IL",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:81287393})$matches"
+        },
+        "id": 81287393,
+        "description": {
+          "href": "Team({id:81287393})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.012879
+    },
+    "Team({id:79398512})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:79398512})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:79398512})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:79398512})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:79398512})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:79398512})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:79398512})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:79398512})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:79398512})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:79396109})"
+        },
+        "accommodation": {
+          "href": "Team({id:79398512})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:79398512})"
+        },
+        "statistics": {
+          "href": "Team({id:79398512})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:79398512})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:79398512})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Ski IL Håndball F14 EA",
+          "suffix": "",
+          "clubName": "Ski IL Håndball",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:79398512})$matches"
+        },
+        "id": 79398512,
+        "description": {
+          "href": "Team({id:79398512})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.015242
+    },
+    "Team({id:82838109})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:82838109})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:82838109})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:82838109})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:82838109})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:82838109})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:82838109})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:82838109})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:82838109})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:82771638})"
+        },
+        "accommodation": {
+          "href": "Team({id:82838109})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:82838109})"
+        },
+        "statistics": {
+          "href": "Team({id:82838109})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:82838109})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:82838109})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Skuru IK F14 EA",
+          "clubName": "Skuru IK",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:82838109})$matches"
+        },
+        "id": 82838109,
+        "description": {
+          "href": "Team({id:82838109})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.012741
+    },
+    "Team({id:79714213})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:79714213})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:79714213})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:79714213})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:79714213})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:79714213})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:79714213})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:79714213})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:79714213})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:79428090})"
+        },
+        "accommodation": {
+          "href": "Team({id:79714213})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:79714213})"
+        },
+        "statistics": {
+          "href": "Team({id:79714213})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:79714213})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:79714213})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Åkra IL F14 EA",
+          "suffix": "",
+          "clubName": "Åkra IL",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:79714213})$matches"
+        },
+        "id": 79714213,
+        "description": {
+          "href": "Team({id:79714213})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.016822
+    },
+    "Team({id:79371101})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:79371101})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:79371101})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:79371101})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:79371101})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:79371101})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:79371101})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:79371101})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:79371101})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:79325235})"
+        },
+        "accommodation": {
+          "href": "Team({id:79371101})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:79371101})"
+        },
+        "statistics": {
+          "href": "Team({id:79371101})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:79371101})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:79371101})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Hammarby IF HF F14 EA",
+          "suffix": "",
+          "clubName": "Hammarby IF HF",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:79371101})$matches"
+        },
+        "id": 79371101,
+        "description": {
+          "href": "Team({id:79371101})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.016632
+    },
+    "Team({id:88849278})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:88849278})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:88849278})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:88849278})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:88849278})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:88849278})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:88849278})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:88849278})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:88849278})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:88843590})"
+        },
+        "accommodation": {
+          "href": "Team({id:88849278})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:88849278})"
+        },
+        "statistics": {
+          "href": "Team({id:88849278})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:88849278})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:88849278})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "NKIK F14 EA",
+          "suffix": "",
+          "clubName": "NKIK",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:88849278})$matches"
+        },
+        "id": 88849278,
+        "description": {
+          "href": "Team({id:88849278})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.014088
+    },
+    "Division({id:76078940})": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            76078940
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Conference",
+        "pseudoTeams": {
+          "href": "Division({id:76078940})$pseudoTeams"
+        },
+        "extraMatches": {
+          "href": "Division({id:76078940})$extraMatches"
+        },
+        "size": 5,
+        "table": {
+          "href": "Division({id:76078940})$table"
+        },
+        "rounds": {
+          "href": "Division({id:76078940})$rounds"
+        },
+        "name": {
+          "en": "Grupp D"
+        },
+        "matches": {
+          "href": "Division({id:76078940})$matches"
+        },
+        "id": 76078940,
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        },
+        "stage": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})"
+        },
+        "finished": {
+          "href": "Division({id:76078940})$finished"
+        }
+      },
+      "auditResolveTimeMs": 0.002987
+    },
+    "Division({id:89371710})": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            89371710
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Conference",
+        "pseudoTeams": {
+          "href": "Division({id:89371710})$pseudoTeams"
+        },
+        "extraMatches": {
+          "href": "Division({id:89371710})$extraMatches"
+        },
+        "size": 4,
+        "table": {
+          "href": "Division({id:89371710})$table"
+        },
+        "rounds": {
+          "href": "Division({id:89371710})$rounds"
+        },
+        "name": {
+          "en": "Slutspelsgrupp 9-12"
+        },
+        "matches": {
+          "href": "Division({id:89371710})$matches"
+        },
+        "id": 89371710,
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        },
+        "stage": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+        },
+        "finished": {
+          "href": "Division({id:89371710})$finished"
+        }
+      },
+      "auditResolveTimeMs": 7.31E-4
+    },
+    "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$divisions": {
+      "cachetags": [
+        {
+          "taint": [
+            "match",
+            "match_plan"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": [
+        {
+          "href": "Division({id:76078898})"
+        },
+        {
+          "href": "Division({id:76078912})"
+        },
+        {
+          "href": "Division({id:76078926})"
+        },
+        {
+          "href": "Division({id:76078940})"
+        }
+      ],
+      "auditResolveTimeMs": 0.190466
+    },
+    "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$divisions": {
+      "cachetags": [
+        {
+          "taint": [
+            "match",
+            "match_plan"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": [
+        {
+          "href": "Division({id:76079031})"
+        }
+      ],
+      "auditResolveTimeMs": 0.062992
+    },
+    "Category({categoryId:76037774,tournamentId:76037575})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "entity_description"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "persistant"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Category",
+        "registerYellowCards": false,
+        "hidePlayers": false,
+        "useRefereeReports": false,
+        "registerRedCards": false,
+        "usesMvp": false,
+        "hideConferenceResults": false,
+        "onlyFirstStage": false,
+        "topPlayers": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})$topPlayers"
+        },
+        "teamHighscore": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})$teamHighscore"
+        },
+        "teamGreenCards": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})$teamGreenCards"
+        },
+        "stageResultOrder": [
+          {
+            "nb": "Poeng",
+            "de": "Punkte",
+            "zh": "积分",
+            "es": "Puntos",
+            "sv": "Poäng",
+            "en": "Points"
+          },
+          {
+            "nb": "Målforskjell",
+            "de": "Tordifferenz",
+            "da": "Målforskel",
+            "zh": "净胜球",
+            "es": "Diferencia de goles",
+            "sv": "Målskillnad",
+            "en": "Goal difference",
+            "fr": "Écarts total buts"
+          },
+          {
+            "nb": "Scorede mål",
+            "de": "Erzielte Tore",
+            "da": "Scorede mål",
+            "zh": "进球",
+            "es": "Goles anotados",
+            "sv": "Gjorda mål",
+            "en": "Scored goals"
+          }
+        ],
+        "stages": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})$stages"
+        },
+        "gender": "women",
+        "teams": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})$teams"
+        },
+        "showLivePauseLength": false,
+        "hasActivityName": false,
+        "registerAssists": false,
+        "registerShots": false,
+        "useClockInLiveReporting": false,
+        "registerGreenCards": false,
+        "hideMatchResults": false,
+        "resultOrder": [
+          {
+            "nb": "Poeng",
+            "de": "Punkte",
+            "zh": "积分",
+            "es": "Puntos",
+            "sv": "Poäng",
+            "en": "Points"
+          },
+          {
+            "nb": "Poeng (innbyrdes)",
+            "de": "Punkte (Direktvergleich)",
+            "da": "Points (indbyrdes møder)",
+            "zh": "相互比赛积分多者",
+            "es": "Puntos  (head-to-head)",
+            "sv": "Poäng (inbördes möten)",
+            "en": "Points (head-to-head)"
+          },
+          {
+            "nb": "Målforskjell (innbyrdes)",
+            "de": "Tordifferenz (Direktvergleich)",
+            "da": "Målforskel (indbyrdes møder)",
+            "zh": "相互比赛净胜球多者",
+            "es": "Diferencia de goles (head-to-head)",
+            "sv": "Målskillnad (inbördes möten)",
+            "en": "Goal difference (head-to-head)"
+          },
+          {
+            "nb": "Scorede mål (innbyrdes)",
+            "de": "Erzielte Tore (Direktvergleich)",
+            "da": "Scorede mål (indbyrdes møder)",
+            "zh": "相互比赛进球数多者",
+            "es": "Goles anotados (head-to-head)",
+            "sv": "Gjorda mål (inbördes möten)",
+            "en": "Scored goals (head-to-head)"
+          },
+          {
+            "nb": "Målforskjell",
+            "de": "Tordifferenz",
+            "da": "Målforskel",
+            "zh": "净胜球",
+            "es": "Diferencia de goles",
+            "sv": "Målskillnad",
+            "en": "Goal difference",
+            "fr": "Écarts total buts"
+          },
+          {
+            "nb": "Scorede mål",
+            "de": "Erzielte Tore",
+            "da": "Scorede mål",
+            "zh": "进球",
+            "es": "Goles anotados",
+            "sv": "Gjorda mål",
+            "en": "Scored goals"
+          }
+        ],
+        "stageTeamStrategy": "totalScore",
+        "singleConference": false,
+        "matchesCanTie": true,
+        "registerRebounds": false,
+        "registerSteals": false,
+        "registerBlocks": false,
+        "hideGoalResults": false,
+        "countdownLiveClock": false,
+        "schedulePublished": true,
+        "lotPublished": true,
+        "statistics": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})$statistics"
+        },
+        "teamLimit": 17,
+        "name": "Flickor 14 Elit A (födda 2012)",
+        "id": 76037774,
+        "shortName": "F14 EA",
+        "age": 14
+      },
+      "auditResolveTimeMs": 0.040748
+    },
+    "Stage({categoryId:76037774,stageId:76078023,tournamentId:76037575})$name": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": "Champions League",
+      "auditResolveTimeMs": 8.31E-4
+    },
+    "Division({id:89371840})": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            89371840
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Conference",
+        "pseudoTeams": {
+          "href": "Division({id:89371840})$pseudoTeams"
+        },
+        "extraMatches": {
+          "href": "Division({id:89371840})$extraMatches"
+        },
+        "size": 5,
+        "table": {
+          "href": "Division({id:89371840})$table"
+        },
+        "rounds": {
+          "href": "Division({id:89371840})$rounds"
+        },
+        "name": {
+          "en": "Slutspelsgrupp 13-17"
+        },
+        "matches": {
+          "href": "Division({id:89371840})$matches"
+        },
+        "id": 89371840,
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        },
+        "stage": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+        },
+        "finished": {
+          "href": "Division({id:89371840})$finished"
+        }
+      },
+      "auditResolveTimeMs": 0.003406
+    },
+    "Division({id:76078912})": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            76078912
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Conference",
+        "pseudoTeams": {
+          "href": "Division({id:76078912})$pseudoTeams"
+        },
+        "extraMatches": {
+          "href": "Division({id:76078912})$extraMatches"
+        },
+        "size": 4,
+        "table": {
+          "href": "Division({id:76078912})$table"
+        },
+        "rounds": {
+          "href": "Division({id:76078912})$rounds"
+        },
+        "name": {
+          "en": "Grupp B"
+        },
+        "matches": {
+          "href": "Division({id:76078912})$matches"
+        },
+        "id": 76078912,
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        },
+        "stage": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})"
+        },
+        "finished": {
+          "href": "Division({id:76078912})$finished"
+        }
+      },
+      "auditResolveTimeMs": 0.004714
+    },
+    "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Stage",
+        "previousStages": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$previousStages"
+        },
+        "nextStages": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$nextStages"
+        },
+        "isSingleConference": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$isSingleConference"
+        },
+        "stageTeamConferences": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$stageTeamConferences"
+        },
+        "realTeams": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$realTeams"
+        },
+        "rankings": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$rankings"
+        },
+        "categoryId": 76037774,
+        "pseudoStageTeams": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$pseudoStageTeams"
+        },
+        "teams": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$teams"
+        },
+        "divisions": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$divisions"
+        },
+        "periodLengths": [
+          20,
+          20
+        ],
+        "schedulePublished": true,
+        "lotPublished": true,
+        "statistics": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$statistics"
+        },
+        "name": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$name"
+        },
+        "type": "conference",
+        "matches": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})$matches"
+        },
+        "id": 76037579,
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        },
+        "rank": 1
+      },
+      "auditResolveTimeMs": 0.095837
+    },
+    "Team({id:79663066})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:79663066})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:79663066})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:79663066})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:79663066})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:79663066})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:79663066})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:79663066})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:79663066})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:79511261})"
+        },
+        "accommodation": {
+          "href": "Team({id:79663066})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:79663066})"
+        },
+        "statistics": {
+          "href": "Team({id:79663066})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:79663066})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:79663066})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "HK Eskil F14 EA",
+          "suffix": "",
+          "clubName": "HK Eskil",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:79663066})$matches"
+        },
+        "id": 79663066,
+        "description": {
+          "href": "Team({id:79663066})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.011263
+    },
+    "Division({id:89371840})$table": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            89371840
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Division$ConferenceTable",
+        "rows": [
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "sv": "4:an i Grupp A",
+              "en": "4:th in Group A"
+            },
+            "pseudoTeam": {
+              "href": "PseudoTeam({id:76078902})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "sv": "4:an i Grupp C",
+              "en": "4:th in Group C"
+            },
+            "pseudoTeam": {
+              "href": "PseudoTeam({id:76078930})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "sv": "4:an i Grupp B",
+              "en": "4:th in Group B"
+            },
+            "pseudoTeam": {
+              "href": "PseudoTeam({id:76078916})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "sv": "4:an i Grupp D",
+              "en": "4:th in Group D"
+            },
+            "pseudoTeam": {
+              "href": "PseudoTeam({id:76078944})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "sv": "5:an i Grupp D",
+              "en": "5:th in Group D"
+            },
+            "pseudoTeam": {
+              "href": "PseudoTeam({id:89371895})"
+            }
+          }
+        ],
+        "inheritResults": false,
+        "inheritInternalResults": false,
+        "hasFixedRanks": false,
+        "hasTiedTeams": false,
+        "pointsWin": 2,
+        "pointsLoss": 0,
+        "pointsTie": 1
+      },
+      "auditResolveTimeMs": 48.765485
+    },
+    "Team({id:84989329})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:84989329})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:84989329})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:84989329})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:84989329})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:84989329})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:84989329})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:84989329})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:84989329})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:90348988})"
+        },
+        "accommodation": {
+          "href": "Team({id:84989329})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:84989329})"
+        },
+        "statistics": {
+          "href": "Team({id:84989329})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:84989329})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:84989329})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Flint Tønsberg Håndball F14 EA",
+          "clubName": "Flint Tønsberg Håndball",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:84989329})$matches"
+        },
+        "id": 84989329,
+        "description": {
+          "href": "Team({id:84989329})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.010931
+    },
+    "Team({id:89334624})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:89334624})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:89334624})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:89334624})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:89334624})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:89334624})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:89334624})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:89334624})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:89334624})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:76062665})"
+        },
+        "accommodation": {
+          "href": "Team({id:89334624})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:89334624})"
+        },
+        "statistics": {
+          "href": "Team({id:89334624})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:89334624})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:89334624})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Kärra HF F14 EA",
+          "suffix": "",
+          "clubName": "Kärra HF",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:89334624})$matches"
+        },
+        "id": 89334624,
+        "description": {
+          "href": "Team({id:89334624})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.011847
+    },
+    "Team({id:81287341})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:81287341})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:81287341})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:81287341})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:81287341})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:81287341})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:81287341})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:81287341})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:81287341})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:81133643})"
+        },
+        "accommodation": {
+          "href": "Team({id:81287341})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:81287341})"
+        },
+        "statistics": {
+          "href": "Team({id:81287341})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:81287341})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:81287341})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Borgå Akilles F14 EA",
+          "suffix": "",
+          "clubName": "Borgå Akilles",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:81287341})$matches"
+        },
+        "id": 81287341,
+        "description": {
+          "href": "Team({id:81287341})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.024868
+    },
+    "Team({id:81861688})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:81861688})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:81861688})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:81861688})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:81861688})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:81861688})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:81861688})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:81861688})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:81861688})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:80044772})"
+        },
+        "accommodation": {
+          "href": "Team({id:81861688})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:81861688})"
+        },
+        "statistics": {
+          "href": "Team({id:81861688})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:81861688})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:81861688})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Fjellhammer IL F14 EA",
+          "suffix": "",
+          "clubName": "Fjellhammer IL",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:81861688})$matches"
+        },
+        "id": 81861688,
+        "description": {
+          "href": "Team({id:81861688})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.014066
+    },
+    "Team({id:84911731})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:84911731})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:84911731})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:84911731})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:84911731})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:84911731})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:84911731})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:84911731})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:84911731})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:90286414})"
+        },
+        "accommodation": {
+          "href": "Team({id:84911731})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:84911731})"
+        },
+        "statistics": {
+          "href": "Team({id:84911731})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:84911731})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:84911731})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Sandefjord TIF F14 EA",
+          "clubName": "Sandefjord TIF",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:84911731})$matches"
+        },
+        "id": 84911731,
+        "description": {
+          "href": "Team({id:84911731})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.011579
+    },
+    "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$name": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": "Slutspel",
+      "auditResolveTimeMs": 4.45E-4
+    },
+    "Division({id:76078898})$table": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            76078898
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Division$ConferenceTable",
+        "rows": [
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Åkra IL"
+            },
+            "team": {
+              "href": "Team({id:79714213})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Nærbø IL"
+            },
+            "team": {
+              "href": "Team({id:81287393})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "NKIK"
+            },
+            "team": {
+              "href": "Team({id:88849278})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Kärra HF"
+            },
+            "team": {
+              "href": "Team({id:89334624})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          }
+        ],
+        "inheritResults": false,
+        "inheritInternalResults": false,
+        "hasFixedRanks": false,
+        "hasTiedTeams": true,
+        "pointsWin": 2,
+        "pointsLoss": 0,
+        "pointsTie": 1
+      },
+      "auditResolveTimeMs": 63.522862
+    },
+    "Team({id:79371115})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:79371115})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:79371115})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:79371115})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:79371115})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:79371115})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:79371115})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:79371115})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:79371115})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:78924452})"
+        },
+        "accommodation": {
+          "href": "Team({id:79371115})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:79371115})"
+        },
+        "statistics": {
+          "href": "Team({id:79371115})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:79371115})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:79371115})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Åhus Handboll F14 EA",
+          "suffix": "",
+          "clubName": "Åhus Handboll",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:79371115})$matches"
+        },
+        "id": 79371115,
+        "description": {
+          "href": "Team({id:79371115})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.016855
+    },
+    "Team({id:79714192})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        },
+        {
+          "taint": [
+            "nameClub",
+            "registrationClub"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Team",
+        "timeline": {
+          "href": "TeamTimeline({forLeader:false,path:\"\",teamId:79714192})"
+        },
+        "matchesCalendarUrl": {
+          "href": "Team({id:79714192})$matchesCalendarUrl"
+        },
+        "registrator": {
+          "href": "Team({id:79714192})$registrator"
+        },
+        "matchesExcelUrl": {
+          "href": "Team({id:79714192})$matchesExcelUrl"
+        },
+        "leaderNames": {
+          "href": "Team({id:79714192})$leaderNames"
+        },
+        "extraMatches": {
+          "href": "Team({id:79714192})$extraMatches"
+        },
+        "divisions": {
+          "href": "Team({id:79714192})$divisions"
+        },
+        "registrationNumber": {
+          "href": "Team({id:79714192})$registrationNumber"
+        },
+        "club": {
+          "href": "NameClub({id:79652322})"
+        },
+        "accommodation": {
+          "href": "Team({id:79714192})$accommodation"
+        },
+        "timelineForLeader": {
+          "href": "TeamTimeline({forLeader:true,path:\"\",teamId:79714192})"
+        },
+        "statistics": {
+          "href": "Team({id:79714192})$statistics"
+        },
+        "shirt": {
+          "href": "Team({id:79714192})$shirt"
+        },
+        "awards": {
+          "href": "Team({id:79714192})$awards"
+        },
+        "name": {
+          "__typename": "Team$TeamName",
+          "fullName": "Skånela IF F14 EA",
+          "clubName": "Skånela IF",
+          "categoryName": "F14 EA"
+        },
+        "matches": {
+          "href": "Team({id:79714192})$matches"
+        },
+        "id": 79714192,
+        "description": {
+          "href": "Team({id:79714192})$description"
+        },
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        }
+      },
+      "auditResolveTimeMs": 0.012566
+    },
+    "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})": {
+      "cachetags": [
+        {
+          "taint": [
+            "general"
+          ],
+          "cupId": 76037567,
+          "ids": [],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Stage",
+        "previousStages": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$previousStages"
+        },
+        "nextStages": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$nextStages"
+        },
+        "isSingleConference": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$isSingleConference"
+        },
+        "stageTeamConferences": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$stageTeamConferences"
+        },
+        "realTeams": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$realTeams"
+        },
+        "rankings": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$rankings"
+        },
+        "categoryId": 76037774,
+        "pseudoStageTeams": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$pseudoStageTeams"
+        },
+        "teams": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$teams"
+        },
+        "divisions": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$divisions"
+        },
+        "periodLengths": [
+          20,
+          20
+        ],
+        "schedulePublished": true,
+        "lotPublished": true,
+        "statistics": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$statistics"
+        },
+        "name": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$name"
+        },
+        "type": "playoff",
+        "matches": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})$matches"
+        },
+        "id": 76911580,
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        },
+        "rank": 6
+      },
+      "auditResolveTimeMs": 0.037389
+    },
+    "Division({id:76916039})": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            76916039
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Playoff",
+        "ladder": {
+          "href": "Division({id:76916039})$ladder"
+        },
+        "rounds": {
+          "href": "Division({id:76916039})$rounds"
+        },
+        "name": {
+          "en": "Slutspel"
+        },
+        "matches": {
+          "href": "Division({id:76916039})$matches"
+        },
+        "id": 76916039,
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        },
+        "stage": {
+          "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+        },
+        "finished": {
+          "href": "Division({id:76916039})$finished"
+        }
+      },
+      "auditResolveTimeMs": 8.89E-4
+    },
+    "Division({id:76078912})$table": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            76078912
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Division$ConferenceTable",
+        "rows": [
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Njård"
+            },
+            "team": {
+              "href": "Team({id:80622233})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Borgå Akilles"
+            },
+            "team": {
+              "href": "Team({id:81287341})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Skuru IK"
+            },
+            "team": {
+              "href": "Team({id:82838109})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          },
+          {
+            "__typename": "Division$ConferenceTableRow",
+            "isIm": false,
+            "played": 0,
+            "won": 0,
+            "tied": 0,
+            "lost": 0,
+            "goalsWon": 0,
+            "goalsLost": 0,
+            "points": 0,
+            "periodsWon": 0,
+            "periodsLost": 0,
+            "greenCards": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "fairPlayPoints": 0,
+            "penaltyMinutes": 0,
+            "im_played": 0,
+            "im_won": 0,
+            "im_tied": 0,
+            "im_lost": 0,
+            "im_goalsWon": 0,
+            "im_goalsLost": 0,
+            "im_points": 0,
+            "im_periodsWon": 0,
+            "im_periodsLost": 0,
+            "im_greenCards": 0,
+            "im_yellowCards": 0,
+            "im_redCards": 0,
+            "im_fairPlayPoints": 0,
+            "im_penaltyMinutes": 0,
+            "name": {
+              "en": "Sandefjord TIF"
+            },
+            "team": {
+              "href": "Team({id:84911731})"
+            },
+            "targetStage": {
+              "href": "Stage({categoryId:76037774,stageId:76911580,tournamentId:76037575})"
+            }
+          }
+        ],
+        "inheritResults": false,
+        "inheritInternalResults": false,
+        "hasFixedRanks": false,
+        "hasTiedTeams": true,
+        "pointsWin": 2,
+        "pointsLoss": 0,
+        "pointsTie": 1
+      },
+      "auditResolveTimeMs": 39.991468
+    },
+    "Division({id:76078898})": {
+      "cachetags": [
+        {
+          "taint": [
+            "division",
+            "division_id"
+          ],
+          "cupId": 76037567,
+          "ids": [
+            76078898
+          ],
+          "queryId": 0
+        }
+      ],
+      "entity": {
+        "__typename": "Conference",
+        "pseudoTeams": {
+          "href": "Division({id:76078898})$pseudoTeams"
+        },
+        "extraMatches": {
+          "href": "Division({id:76078898})$extraMatches"
+        },
+        "size": 4,
+        "table": {
+          "href": "Division({id:76078898})$table"
+        },
+        "rounds": {
+          "href": "Division({id:76078898})$rounds"
+        },
+        "name": {
+          "en": "Grupp A"
+        },
+        "matches": {
+          "href": "Division({id:76078898})$matches"
+        },
+        "id": 76078898,
+        "category": {
+          "href": "Category({categoryId:76037774,tournamentId:76037575})"
+        },
+        "stage": {
+          "href": "Stage({categoryId:76037774,stageId:76037579,tournamentId:76037575})"
+        },
+        "finished": {
+          "href": "Division({id:76078898})$finished"
+        }
+      },
+      "auditResolveTimeMs": 0.001825
+    }
+  },
+  "status": 200,
+  "totalTime": 448.711738
+}
