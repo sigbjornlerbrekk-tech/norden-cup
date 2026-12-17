@@ -367,7 +367,14 @@ async function refreshCup() {
     cupDivs = resolveCup(await r.json());
     cupAt = Date.now();
     localStorage.setItem("cupDivs", JSON.stringify(cupDivs)); localStorage.setItem("cupAt", cupAt);
-  } catch (e) { cupMsg = "Kunne ikke hente fra norden-cup.se: " + (e.message || e); }
+  } catch (e) {
+    // Reserve: filen som GitHub Actions oppdaterer hvert 5. minutt
+    try {
+      const j = await (await fetch(`data/results.json?_=${Date.now()}`)).json();
+      if (j.at > cupAt) { cupDivs = j.divs; cupAt = j.at; localStorage.setItem("cupDivs", JSON.stringify(cupDivs)); localStorage.setItem("cupAt", cupAt); }
+      cupMsg = "";
+    } catch { cupMsg = "Kunne ikke hente fra norden-cup.se: " + (e.message || e); }
+  }
   cupBusy = false; if (tab === "cup") render();
 }
 
