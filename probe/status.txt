@@ -1,2 +1,0 @@
-cat1 200 353757 acao=https://sigbjornlerbrekk-tech.github.io ct=application/json
-cat2 200 98842 acao=https://sigbjornlerbrekk-tech.github.io ct=application/json
