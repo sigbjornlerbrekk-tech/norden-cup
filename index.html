@@ -141,7 +141,7 @@ const params = new URLSearchParams(location.search);
 let room = params.get("r") || localStorage.getItem(LS.room) || "";
 let name = localStorage.getItem(LS.name) || "";
 let data = { lists: {}, matches: {}, cup: null };
-const isSpecial = t => t === "kamper" || t === "cup";
+const isSpecial = t => t === "cup";
 let tab = null;
 let seeded = false;
 let watching = false;
@@ -206,7 +206,6 @@ function render() {
   if (!isSpecial(tab) && tab !== me() && !people.includes(tab)) tab = people[0] || me();
 
   const tabs = people.map(k => `<button data-tab="${esc(k)}" class="${tab === k ? "on" : ""}">${esc(data.lists[k].name || k)}${k === me() ? " (deg)" : ""}</button>`).join("")
-    + `<button data-tab="kamper" class="${tab === "kamper" ? "on" : ""}">⚽ Kamper</button>`
     + `<button data-tab="cup" class="${tab === "cup" ? "on" : ""}">🏆 Resultater</button>`;
 
   let progress;
@@ -221,12 +220,12 @@ function render() {
       <div><button class="small" id="share">Del</button> <button class="small" id="leave">Bytt</button></div></div>
     ${configured ? "" : `<div style="font-size:.8rem;opacity:.9">Lokal modus (ikke delt)</div>`}
     ${progress}<nav>${tabs}</nav></header>
-    <main id="app">${tab === "kamper" ? matchesHtml() : tab === "cup" ? cupHtml() : listHtml(tab)}</main>`;
+    <main id="app">${tab === "cup" ? cupHtml() : listHtml(tab)}</main>`;
 
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
   document.getElementById("share").onclick = share;
   document.getElementById("leave").onclick = () => { localStorage.removeItem(LS.room); localStorage.removeItem(LS.name); location.href = location.pathname; };
-  if (tab === "kamper") bindMatches(); else if (tab === "cup") bindCup(); else bindList(openCats, firstRender);
+  if (tab === "cup") bindCup(); else bindList(openCats, firstRender);
 
   if (keep) {
     const el = document.querySelector(`[data-keep="${CSS.escape(keep.k)}"]`);
@@ -288,36 +287,6 @@ function bindList(openCats, first) {
     const u = {};
     for (const id of Object.keys(data.lists[tab].items || {})) u[`${id}/d`] = false;
     B.update(base, u);
-  };
-}
-
-// ---- Kampprogram ----
-function matchesHtml() {
-  const ms = Object.entries(data.matches).map(([id, m]) => ({ id, ...m }))
-    .sort((a, b) => (a.d + (a.t || "")).localeCompare(b.d + (b.t || "")));
-  const days = {};
-  ms.forEach(m => (days[m.d] ??= []).push(m));
-  const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("nb-NO", { weekday: "long", day: "numeric", month: "long" });
-  const list = Object.entries(days).map(([d, arr]) => `<div class="day">${esc(fmt(d))}</div>` + arr.map(m => `
-    <div class="card match"><div class="time">${esc(m.t || "–")}</div>
-      <div class="info"><b>${esc(m.o || "Kamp")}</b><small>${[m.h, m.n].filter(Boolean).map(esc).join(" · ")}</small></div>
-      <button class="x" data-mdel="${m.id}" title="Fjern">×</button></div>`).join("")).join("");
-  return (list || `<p style="color:var(--muted)">Ingen kamper lagt inn ennå.</p>`) + `
-    <form class="card grid" id="mform">
-      <input class="wide" data-keep="m-o" name="o" placeholder="Motstander / kamp" required>
-      <input type="date" name="d" required><input type="time" name="t">
-      <input name="h" placeholder="Hall / bane"><input name="n" placeholder="Notat">
-      <button class="btn wide">Legg til kamp</button></form>`;
-}
-
-function bindMatches() {
-  const base = `rooms/${room}/matches`;
-  document.querySelectorAll("[data-mdel]").forEach(b => b.onclick = () => confirm("Fjerne kampen?") && B.remove(`${base}/${b.dataset.mdel}`));
-  document.getElementById("mform").onsubmit = e => {
-    e.preventDefault();
-    const f = Object.fromEntries(new FormData(e.target));
-    B.set(`${base}/${B.key(base)}`, { o: f.o.trim(), d: f.d, t: f.t || "", h: f.h.trim(), n: f.n.trim() });
-    e.target.reset();
   };
 }
 
