@@ -362,7 +362,7 @@ async function refreshCup() {
   try {
     const url = `${CUP_API}?call=${encodeURIComponent(CUP_Q)}&lang=sv&tournamentId=${CUP_TID}`;
     const ac = new AbortController(), to = setTimeout(() => ac.abort(), 20000);
-    const r = await fetch(url, { cache: "no-store", signal: ac.signal, headers: { "X-Granular-Client": "cm-results" } }).finally(() => clearTimeout(to));
+    const r = await fetch(url, { cache: "no-store", signal: ac.signal }).finally(() => clearTimeout(to));
     if (!r.ok) throw new Error("HTTP " + r.status);
     cupDivs = resolveCup(await r.json());
     cupAt = Date.now();
