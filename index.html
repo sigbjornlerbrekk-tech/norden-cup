@@ -220,7 +220,8 @@ function render() {
   const openCats = new Set([...document.querySelectorAll("details[open]")].map(d => d.dataset.cat));
   const firstRender = !document.getElementById("app");
 
-  const people = Object.keys(data.lists).sort((x, y) => (x === me() ? -1 : y === me() ? 1 : x.localeCompare(y)));
+  const HIDDEN = ["sigbjørn"];
+  const people = Object.keys(data.lists).filter(k => k === me() || !HIDDEN.includes(k.toLowerCase())).sort((x, y) => (x === me() ? -1 : y === me() ? 1 : x.localeCompare(y)));
   if (!isSpecial(tab) && tab !== me() && !people.includes(tab)) tab = people[0] || me();
 
   const tabs = `<button data-tab="chat" class="${tab === "chat" ? "on" : ""}">💬 Chat</button>` + people.map(k => `<button data-tab="${esc(k)}" class="${tab === k ? "on" : ""}">${esc(data.lists[k].name || k)}${k === me() ? " (deg)" : ""}</button>`).join("")
