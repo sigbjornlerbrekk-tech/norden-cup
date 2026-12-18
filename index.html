@@ -37,6 +37,12 @@
   .setup label { display:block; margin:12px 0 4px; font-weight:600; }
   .setup input { width:100%; }
   .warn { background:#fff4d6; border-radius:10px; padding:10px 14px; margin-bottom:10px; font-size:.9rem; }
+  .chat { display:flex; flex-direction:column; gap:6px; padding-bottom:80px; }
+  .msg { max-width:82%; padding:8px 12px; border-radius:14px; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.08); align-self:flex-start; word-wrap:break-word; white-space:pre-wrap; }
+  .msg.me { align-self:flex-end; background:#d7e6ff; }
+  .msg small { display:block; color:var(--muted); font-size:.72rem; margin-bottom:2px; }
+  #cform { position:fixed; left:0; right:0; bottom:0; background:var(--bg); padding:8px 12px calc(8px + env(safe-area-inset-bottom)); display:flex; gap:6px; max-width:664px; margin:0 auto; }
+  #cform textarea { flex:1; min-width:0; resize:none; height:44px; }
   .day { font-weight:700; margin:16px 4px 6px; text-transform:capitalize; }
   .match { display:flex; gap:12px; padding:12px 14px; align-items:center; }
   .match .time { font-weight:700; color:var(--accent); min-width:52px; }
@@ -140,8 +146,8 @@ const LS = { room: "nc-room", name: "nc-name" };
 const params = new URLSearchParams(location.search);
 let room = params.get("r") || localStorage.getItem(LS.room) || "";
 let name = localStorage.getItem(LS.name) || "";
-let data = { lists: {}, matches: {}, cup: null };
-const isSpecial = t => t === "cup";
+let data = { lists: {}, matches: {}, cup: null, chat: {} };
+const isSpecial = t => t === "cup" || t === "chat";
 let tab = null;
 let seeded = false;
 let watching = false;
@@ -157,7 +163,7 @@ function start() {
   if (!watching) {
     watching = true;
     B.watch(`rooms/${room}`, v => {
-      data = { lists: v?.lists || {}, matches: v?.matches || {}, cup: v?.cup || null };
+      data = { lists: v?.lists || {}, matches: v?.matches || {}, cup: v?.cup || null, chat: v?.chat || {} };
       if (!seeded) {
         seeded = true;
         if (!data.lists[me()]) seed();
@@ -205,7 +211,7 @@ function render() {
   const people = Object.keys(data.lists).sort((x, y) => (x === me() ? -1 : y === me() ? 1 : x.localeCompare(y)));
   if (!isSpecial(tab) && tab !== me() && !people.includes(tab)) tab = people[0] || me();
 
-  const tabs = people.map(k => `<button data-tab="${esc(k)}" class="${tab === k ? "on" : ""}">${esc(data.lists[k].name || k)}${k === me() ? " (deg)" : ""}</button>`).join("")
+  const tabs = `<button data-tab="chat" class="${tab === "chat" ? "on" : ""}">💬 Chat</button>` + people.map(k => `<button data-tab="${esc(k)}" class="${tab === k ? "on" : ""}">${esc(data.lists[k].name || k)}${k === me() ? " (deg)" : ""}</button>`).join("")
     + `<button data-tab="cup" class="${tab === "cup" ? "on" : ""}">🏆 Resultater</button>`;
 
   let progress;
@@ -220,12 +226,12 @@ function render() {
       <div><button class="small" id="share">Del</button> <button class="small" id="leave">Bytt</button></div></div>
     ${configured ? "" : `<div style="font-size:.8rem;opacity:.9">Lokal modus (ikke delt)</div>`}
     ${progress}<nav>${tabs}</nav></header>
-    <main id="app">${tab === "cup" ? cupHtml() : listHtml(tab)}</main>`;
+    <main id="app">${tab === "cup" ? cupHtml() : tab === "chat" ? chatHtml() : listHtml(tab)}</main>`;
 
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
   document.getElementById("share").onclick = share;
   document.getElementById("leave").onclick = () => { localStorage.removeItem(LS.room); localStorage.removeItem(LS.name); location.href = location.pathname; };
-  if (tab === "cup") bindCup(); else bindList(openCats, firstRender);
+  if (tab === "cup") bindCup(); else if (tab === "chat") bindChat(firstRender); else bindList(openCats, firstRender);
 
   if (keep) {
     const el = document.querySelector(`[data-keep="${CSS.escape(keep.k)}"]`);
@@ -240,6 +246,29 @@ async function share() {
     if (navigator.share) await navigator.share({ title: "Norden Cup", text, url });
     else { await navigator.clipboard.writeText(url); alert("Lenke kopiert:\n" + url); }
   } catch { prompt("Kopier lenken:", url); }
+}
+
+// ---- Chat ----
+const fmtT = ms => ms ? new Date(ms).toLocaleString("nb-NO", { weekday: "short", hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" }) : "";
+
+function chatHtml() {
+  const msgs = Object.values(data.chat).sort((a, b) => (a.at || 0) - (b.at || 0)).map(m =>
+    `<div class="msg ${m.who === me() ? "me" : ""}"><small>${m.who === me() ? "Deg" : esc(m.name)} · ${fmtT(m.at)}</small>${esc(m.text)}</div>`).join("");
+  return `<div class="chat">${msgs || `<p style="color:var(--muted)">Ingen meldinger ennå. Skriv den første!</p>`}</div>
+    <form id="cform"><textarea data-keep="msg" id="msg" placeholder="Skriv en melding …" maxlength="500"></textarea><button class="btn">Send</button></form>`;
+}
+
+function bindChat(first) {
+  const ta = document.getElementById("msg");
+  const nearBottom = first || window.innerHeight + scrollY >= document.body.scrollHeight - 160;
+  document.getElementById("cform").onsubmit = e => {
+    e.preventDefault();
+    const text = ta.value.trim();
+    if (!text) return;
+    ta.value = "";
+    B.set(`rooms/${room}/chat/${B.key(`rooms/${room}/chat`)}`, { who: me(), name: name.trim(), text, at: Date.now() });
+  };
+  if (nearBottom) scrollTo(0, document.body.scrollHeight);
 }
 
 // ---- Pakkelister ----
