@@ -164,6 +164,7 @@ function start() {
     watching = true;
     B.watch(`rooms/${room}`, v => {
       data = { lists: v?.lists || {}, matches: v?.matches || {}, cup: v?.cup || null, chat: v?.chat || {} };
+      addGear();
       if (!seeded) {
         seeded = true;
         if (!data.lists[me()]) seed();
@@ -174,12 +175,23 @@ function start() {
   render();
 }
 
+// Legger håndballutstyr på eksisterende lister én gang. Faste nøkler gjør at samtidige klienter ikke lager duplikater.
+function addGear() {
+  const cats = Object.keys(PLAYER);
+  for (const [k, L] of Object.entries(data.lists)) {
+    if (L.gear) continue;
+    const has = Object.values(L.items || {}).some(i => cats.includes(i.c));
+    if (!has) Object.entries(PLAYER).forEach(([c, arr], ci) => arr.forEach((t, i) => B.set(`rooms/${room}/lists/${k}/items/g${ci}_${i}`, { c, t, d: false })));
+    B.set(`rooms/${room}/lists/${k}/gear`, true);
+  }
+}
+
 function seed() {
-  const cats = /elvira/i.test(name) ? { ...GENERAL, ...PLAYER } : GENERAL;
+  const cats = { ...GENERAL, ...PLAYER };
   const base = `rooms/${room}/lists/${me()}/items`;
   const items = {};
   for (const [c, arr] of Object.entries(cats)) arr.forEach(t => { items[B.key(base)] = { c, t, d: false }; });
-  B.set(`rooms/${room}/lists/${me()}`, { name: name.trim(), items });
+  B.set(`rooms/${room}/lists/${me()}`, { name: name.trim(), items, gear: true });
 }
 
 function renderSetup() {
