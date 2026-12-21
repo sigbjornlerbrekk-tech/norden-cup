@@ -133,9 +133,11 @@ const GENERAL = {
 const PLAYER = {
   "🤾 Håndballutstyr": [
     "Spillerdrakt (begge sett) og overtrekk", "Shorts og tights", "Innesko og ekstra sokker",
-    "Håndball og harpiks (sjekk hallens regler)", "Knebeskyttere, ankelstøtte, tape",
-    "Hårstrikk og hårbånd", "Drikkeflaske", "Dusjsaker, håndkle, badesandaler",
-    "Treningstøy til hver dag", "Sportsbag"
+    "Håndball", "Harpiks (sjekk hallens regler)", "Klisterfjerner / harpiksfjerner",
+    "Knebeskyttere", "Ankelstøtte", "Teip (sportstape) og underteip",
+    "Skadespray / kjølespray", "Blæreplaster og plaster", "Ekstra snørebånd",
+    "Sports-BH / sportsundertøy", "Hårstrikk og hårbånd", "Drikkeflaske", "Dusjsaker, håndkle, badesandaler",
+    "Pose til skittent treningstøy", "Treningstøy til hver dag", "Sportsbag"
   ]
 };
 const CAT_ORDER = ["📋 Før avreise", "🤾 Håndballutstyr", "🧥 Klær", "🧴 Toalettsaker og helse", "🔌 Elektronikk og praktisk", "🍎 Mat og drikke"];
@@ -175,14 +177,23 @@ function start() {
   render();
 }
 
-// Legger håndballutstyr på eksisterende lister én gang. Faste nøkler gjør at samtidige klienter ikke lager duplikater.
+// Legger håndballutstyr på eksisterende lister. Faste nøkler gjør at samtidige klienter ikke lager duplikater.
+const GEAR_V = 2;
 function addGear() {
-  const cats = Object.keys(PLAYER);
+  const cat = "🤾 Håndballutstyr", all = PLAYER[cat];
   for (const [k, L] of Object.entries(data.lists)) {
-    if (L.gear) continue;
-    const has = Object.values(L.items || {}).some(i => cats.includes(i.c));
-    if (!has) Object.entries(PLAYER).forEach(([c, arr], ci) => arr.forEach((t, i) => B.set(`rooms/${room}/lists/${k}/items/g${ci}_${i}`, { c, t, d: false })));
-    B.set(`rooms/${room}/lists/${k}/gear`, true);
+    if (L.gear === GEAR_V) continue;
+    const root = `rooms/${room}/lists/${k}`;
+    const has = Object.values(L.items || {}).some(i => i.c === cat);
+    if (!has) all.forEach((t, i) => B.set(`${root}/items/g0_${i}`, { c: cat, t, d: false }));
+    else if (L.gear !== 2) {
+      // v1 hadde «Håndball og harpiks» og «Knebeskyttere, ankelstøtte, tape» som samlepunkter
+      B.remove(`${root}/items/g0_3`); B.remove(`${root}/items/g0_4`);
+      ["Håndball", "Harpiks (sjekk hallens regler)", "Klisterfjerner / harpiksfjerner", "Knebeskyttere", "Ankelstøtte", "Teip (sportstape) og underteip",
+        "Skadespray / kjølespray", "Blæreplaster og plaster", "Ekstra snørebånd", "Sports-BH / sportsundertøy", "Pose til skittent treningstøy"]
+        .forEach((t, i) => B.set(`${root}/items/h${i}`, { c: cat, t, d: false }));
+    }
+    B.set(`${root}/gear`, GEAR_V);
   }
 }
 
@@ -191,7 +202,7 @@ function seed() {
   const base = `rooms/${room}/lists/${me()}/items`;
   const items = {};
   for (const [c, arr] of Object.entries(cats)) arr.forEach(t => { items[B.key(base)] = { c, t, d: false }; });
-  B.set(`rooms/${room}/lists/${me()}`, { name: name.trim(), items, gear: true });
+  B.set(`rooms/${room}/lists/${me()}`, { name: name.trim(), items, gear: GEAR_V });
 }
 
 function renderSetup() {
